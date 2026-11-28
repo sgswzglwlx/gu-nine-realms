@@ -8,81 +8,45 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
-body{
-  background:#12100e;color:#d9cfc0;
-  font-family:"Noto Serif SC","Songti SC",serif;
-  font-size:15px;line-height:1.7;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-}
-#hd{
-  padding:10px 14px 8px;border-bottom:1px solid #2c2621;
-  background:linear-gradient(180deg,#1a1714,#12100e);
-  flex:0 0 auto;
-}
-#hd .t{font-size:17px;letter-spacing:3px;color:#c8a86a}
-#hd .s{font-size:12px;color:#6f6558;letter-spacing:1px;margin-top:2px}
-#main{flex:1 1 auto;overflow-y:auto;padding:12px 14px 20px;-webkit-overflow-scrolling:touch}
-#nav{
-  flex:0 0 auto;display:flex;border-top:1px solid #2c2621;background:#17140f;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-#nav button{
-  flex:1;background:none;border:none;color:#6f6558;
-  padding:11px 0 12px;font-size:13px;font-family:inherit;letter-spacing:1px;
-}
+body{background:#12100e;color:#d9cfc0;font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.65;display:flex;flex-direction:column;overflow:hidden}
+#hd{padding:9px 13px 7px;border-bottom:1px solid #2c2621;background:linear-gradient(180deg,#1a1714,#12100e);flex:0 0 auto}
+#hd .t{font-size:16px;letter-spacing:2px;color:#c8a86a}
+#hd .s{font-size:11.5px;color:#6f6558;letter-spacing:.5px;margin-top:2px}
+#main{flex:1 1 auto;overflow-y:auto;padding:11px 13px 90px;-webkit-overflow-scrolling:touch}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;border-top:1px solid #2c2621;background:#17140f;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#nav button{flex:1;background:none;border:none;color:#6f6558;padding:10px 0 11px;font-size:12.5px;font-family:inherit;letter-spacing:.5px}
 #nav button.on{color:#c8a86a;background:#1f1a14}
-.card{
-  background:#191510;border:1px solid #2e2822;border-radius:8px;
-  padding:11px 12px;margin-bottom:10px;
-}
-.card h3{margin:0 0 6px;font-size:15px;color:#c8a86a;font-weight:normal;letter-spacing:1px}
-.muted{color:#7a6f60;font-size:13px}
-.gold{color:#d4b06a}
-.jade{color:#7fae8f}
-.red{color:#c46a5a}
+.card{background:#191510;border:1px solid #2e2822;border-radius:8px;padding:10px 11px;margin-bottom:9px}
+.card h3{margin:0 0 5px;font-size:14.5px;color:#c8a86a;font-weight:normal;letter-spacing:1px}
+.muted{color:#7a6f60;font-size:12.5px}
+.gold{color:#d4b06a}.jade{color:#7fae8f}.red{color:#c46a5a}.blue{color:#7fa8c0}
 .sm{font-size:12px}
-.bar{height:6px;background:#241f19;border-radius:3px;overflow:hidden;margin:4px 0}
-.bar>i{display:block;height:100%;background:#8a6d3b;transition:width .25s}
-.bar.hp>i{background:#9a4034}
-.bar.sat>i{background:#6b8f4e}
-.bar.prog>i{background:#a8863f}
-button.act{
-  width:100%;padding:12px;margin:6px 0;border-radius:7px;
-  background:#221c15;border:1px solid #3a3128;color:#d9cfc0;
-  font-family:inherit;font-size:15px;letter-spacing:1px;
-}
+.bar{height:5px;background:#241f19;border-radius:3px;overflow:hidden;margin:3px 0}
+.bar>i{display:block;height:100%;background:#8a6d3b;transition:width .2s}
+.bar.hp>i{background:#9a4034}.bar.sat>i{background:#6b8f4e}.bar.prog>i{background:#a8863f}.bar.zy>i{background:#4f7a96}
+button.act{width:100%;padding:11px;margin:5px 0;border-radius:7px;background:#221c15;border:1px solid #3a3128;color:#d9cfc0;font-family:inherit;font-size:14.5px;letter-spacing:.5px}
 button.act:active{background:#2e261c}
-button.act:disabled{opacity:.35}
-button.mini{
-  padding:6px 11px;border-radius:6px;background:#241e17;
-  border:1px solid #3a3128;color:#c0b6a6;font-family:inherit;font-size:13px;
-  margin-right:6px;
-}
-.gurow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #241f19}
+button.act:disabled{opacity:.32}
+button.mini{padding:5px 10px;border-radius:6px;background:#241e17;border:1px solid #3a3128;color:#c0b6a6;font-family:inherit;font-size:12.5px;margin-right:5px}
+.gurow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #241f19}
 .gurow:last-child{border-bottom:none}
-.guico{
-  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;background:#241e17;border:1px solid #3a3128;
-}
-.r1{color:#9aa88f;border-color:#3f4638}
-.r2{color:#7fa8c0;border-color:#35434d}
-.r3{color:#c0a86a;border-color:#4d4433}
-.r9{color:#d98a5a;border-color:#5e3a28;box-shadow:0 0 8px rgba(217,138,90,.25)}
-.log{font-size:12.5px;color:#8a8072;line-height:1.65}
-.log p{margin:0 0 3px}
-#toast{
-  position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
-  background:#2b2419;border:1px solid #4a3d28;color:#e0d4bb;
-  padding:9px 18px;border-radius:20px;font-size:13.5px;
-  opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center;
-}
+.guico{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:#241e17;border:1px solid #3a3128}
+.r1{color:#9aa88f;border-color:#3f4638}.r2{color:#7fa8c0;border-color:#35434d}.r3{color:#c0a86a;border-color:#4d4433}
+.r4{color:#b088c0;border-color:#463650}.r5{color:#c09070;border-color:#4f3a2c}.r6{color:#90b0c0;border-color:#33474f}
+.r7{color:#c0c070;border-color:#4a4a2e}.r8{color:#c07f7f;border-color:#4f3232}.r9{color:#d98a5a;border-color:#5e3a28;box-shadow:0 0 8px rgba(217,138,90,.3)}
+.log{font-size:12px;color:#8a8072;line-height:1.6}.log p{margin:0 0 2px}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#2b2419;border:1px solid #4a3d28;color:#e0d4bb;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:82%;text-align:center;z-index:9}
 #toast.on{opacity:1}
-input.namein{
-  width:100%;padding:10px;background:#100d0a;border:1px solid #3a3128;
-  border-radius:6px;color:#d9cfc0;font-family:inherit;font-size:15px;
-}
+input.namein{width:100%;padding:10px;background:#100d0a;border:1px solid #3a3128;border-radius:6px;color:#d9cfc0;font-family:inherit;font-size:15px;margin-bottom:8px}
+.clanpick{display:flex;gap:7px;margin:8px 0}
+.clanpick button{flex:1;padding:12px 4px;border-radius:7px;background:#221c15;border:1px solid #3a3128;color:#d9cfc0;font-family:inherit;font-size:13.5px}
+.clanpick button.sel{border-color:#c8a86a;color:#c8a86a;background:#2a2216}
+#battle{position:fixed;inset:0;background:#0e0c0a;z-index:20;display:none;flex-direction:column;padding:14px}
+#battle.on{display:flex}
+.ebox{flex:0 0 auto;text-align:center;padding:14px 0}
+.elog{flex:1 1 auto;overflow-y:auto;font-size:12.5px;color:#8a8072;background:#141110;border:1px solid #241f19;border-radius:7px;padding:9px;margin-bottom:10px}
+.ebtns{flex:0 0 auto}
+.dim{opacity:.45}
 </style>
 </head>
 <body>
@@ -90,612 +54,494 @@ input.namein{
 <div id="main"></div>
 <div id="nav">
   <button data-tab="gu" class="on">空窍</button>
-  <button data-tab="bag">囊中</button>
-  <button data-tab="explore">行动</button>
-  <button data-tab="info">修为</button>
+  <button data-tab="act">行动</button>
+  <button data-tab="quest">道途</button>
+  <button data-tab="dex">图鉴</button>
+  <button data-tab="me">自身</button>
 </div>
+<div id="battle"><div class="ebox" id="ebox"></div><div class="elog" id="elog"></div><div class="ebtns" id="ebtns"></div></div>
 <div id="toast"></div>
+<script src="gu-data.js"></script>
 <script>
 "use strict";
+const RN=["","一转","二转","三转","四转","五转","六转","七转","八转","九转"];
+const IDX={}; // 名字 -> [name,rank,type,desc]
+for(const r of (window.GU_ALL||[])) IDX[r[0]]={n:r[0],r:r[1],t:r[2],d:r[3]};
 
-/* ============ 数据 ============ */
-const REALM_NAME = ["","一转","二转","三转","四转","五转","六转","七转","八转","九转"];
-const GU_DB = {
-  "偷袭蛊":{n:"偷袭蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"二转偷道，一旦催动，就会化为蓝色小孩虚影，扑击敌人。有穿脱防护的作用，使敌人从内部开始崩溃。且使用需要一转青铜真元一成而"},
-  "幡然蛊":{n:"幡然蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"可逆炼蛊虫，如可以将四味酒虫炼成一只一转酒虫"},
-  "月光蛊":{n:"月光蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"古月一族镇族蛊虫，凝成幽蓝月刃，射程十丈，以月兰花瓣为食"},
-  "月芒蛊":{n:"月芒蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"由月光蛊和两只小光蛊合炼成，最大化增幅月刃的攻击力，月刃的攻击范围仍旧是十米远"},
-  "泥蛊":{n:"泥蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"一转土道，是倪家最基本的土道蛊虫"},
-  "溪流蛊":{n:"溪流蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"白家标志蛊虫，引水成溪，以花蜜为食"},
-  "潜魂兽衣蛊":{n:"潜魂兽衣蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"能掩盖魂魄波动，一转到五转都有"},
-  "熊力蛊":{n:"熊力蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"熊家标志蛊虫，力若熊罴，以蜂蜜为食"},
-  "磐石蛊":{n:"磐石蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"使用后浮现出一片深灰色的光，浑身的皮肤都隆起来长成石皮，常寄居在石人身上。【古月蛮石"},
-  "臭屁肥虫":{n:"臭屁肥虫",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"一转毒道，主要食物是腐泥冻土。形似黒豕蛊，常在蛊师市场中被奸商用来假冒黑豕蛊"},
-  "臭屁蛊":{n:"臭屁蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"一转毒道，唯一的作用，就是散发出恶臭味，没有攻击力。在腐臭烂泥山中规模庞大"},
-  "酒虫":{n:"酒虫",r:1,t:"移动",atk:4,def:1,fd:0.7,d:"以酒水为食物，能够凌空飞行。它能凝练提纯真元使之提高半阶，但只对一转蛊师有效。如果炼制出三皇五帝酒，将这八种酒合而为一，"},
-  "采油蛊":{n:"采油蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"用它来采集黑油，效率惊人，且消耗的并非真元，而是蛊师的骨髓，所以一转蛊师都能催动。主材是黑油和金龙鱼鳞，方源专门为了小渔"},
-  "青铜舍利蛊":{n:"青铜舍利蛊",r:1,t:"攻击",atk:6,def:1,fd:0.7,d:"能直接提升一转蛊师一个小境界"},
-  "鬼火蛊":{n:"鬼火蛊",r:1,t:"辅助",atk:3,def:2,fd:0.7,d:"寄托在蛊师舌底，催动后可化为蓝色的火焰团，和一转的骨竹蛊搭配可修复战骨车轮，在商队购买获得"},
-  "冰刃蛊":{n:"冰刃蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"冰刀蛊的进阶蛊。(此蛊前面是二转冰刃章，第二卷99章改成是二转冰刀蛊的进阶蛊)"},
-  "双窍火炉蛊":{n:"双窍火炉蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"二转炎道，可合炼为三转三窍火屋蛊"},
-  "四味酒虫":{n:"四味酒虫",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"由两只酒虫加酸甜苦辣四种美酒合练而成，能够凝练提纯真元使之提高半阶，只对二转蛊师有效"},
-  "大蜥屋蛊":{n:"大蜥屋蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"是从二转蜥屋蛊晋升而得。则仿佛一座两层小楼，体型是蜥屋蛊的五倍"},
-  "天蓬蛊":{n:"天蓬蛊",r:2,t:"防御",atk:9,def:22,fd:1.4,d:"使用后浑身上下浮现出一层厚实的白晶之光，隐约可见铠甲的雏形，由二转的白玉蛊，以及一只水行防御蛊虫一起合炼而成"},
-  "水壳蛊":{n:"水壳蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"二转水道，可在蛊师身上形成一层水壳，大大抵抗海水压迫之力。单用这只蛊虫，可下海水六里深处"},
-  "焦雷土豆蛊":{n:"焦雷土豆蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"二转草蛊，踩上去会发生爆炸。【陈翠花、方源"},
-  "血月蛊":{n:"血月蛊",r:2,t:"攻击",atk:25,def:4,fd:1.4,d:"由二转月芒蛊和血气蛊相互合炼而成。 一经催发,月刃通体血红,脸盆大小,若形成伤口,有血流不止之效。缺点是血月蛊的攻击能力"},
-  "赤铁舍利蛊":{n:"赤铁舍利蛊",r:2,t:"攻击",atk:25,def:4,fd:1.4,d:"瞬间提升一个小境界，只对二转蛊师有效"},
-  "钢鬃蛊":{n:"钢鬃蛊",r:2,t:"防御",atk:9,def:22,fd:1.4,d:"由黑鬃蛊晋升而来，防御较之更强"},
-  "骨竹蛊":{n:"骨竹蛊",r:2,t:"辅助",atk:12,def:7,fd:1.4,d:"形如一截骨头制成的竹竿，和二转的鬼火蛊搭配可修复战骨车轮，由蛮家赠送"},
-  "龙丸蛐蛐蛊":{n:"龙丸蛐蛐蛊",r:2,t:"治疗",atk:10,def:10,fd:1.4,d:"增加闪避能力"},
-  "七香酒虫":{n:"七香酒虫",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"可由邀月蛊合炼或四味酒虫升炼而成，它能凝练真元，将蛊师的真元提升一个小境界，但仅限于三转"},
-  "人兽葬生蛊":{n:"人兽葬生蛊",r:3,t:"攻击",atk:57,def:9,fd:2.1,d:"用于强行突破三转。主要材料是丙等及以上资质的处女蛊师和驭兽蛊"},
-  "光虹蛊":{n:"光虹蛊",r:3,t:"移动",atk:34,def:11,fd:2.1,d:"能令蛊师化光遁走，在三转移动类的蛊虫中，号称第一迅速。想要使用它，就得搭配思绪如电蛊或者灵光一现蛊等。否则待蛊师反应过来"},
-  "剑影蛊":{n:"剑影蛊",r:3,t:"攻击",atk:57,def:9,fd:2.1,d:"和刀光蛊齐名，是三转蛊虫中攻击最强的一种，方源通过赌石获得"},
-  "古铜皮蛊":{n:"古铜皮蛊",r:3,t:"防御",atk:20,def:51,fd:2.1,d:"多次使用可使蛊师获得胜于三转铜皮蛊的防御，配合铜汁，能加快三成的速度"},
-  "月影蛊":{n:"月影蛊",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"能种入蛊师空窍，压制住蛊师真元的使用。由三转幻影月蛊合炼而成"},
-  "琴蛊":{n:"琴蛊",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"三转音道，催动后可发出琴声"},
-  "白银舍利蛊":{n:"白银舍利蛊",r:3,t:"攻击",atk:57,def:9,fd:2.1,d:"能直接提升三转蛊师一个小境界"},
-  "费力蛊":{n:"费力蛊",r:3,t:"防御",atk:20,def:51,fd:2.1,d:"能让敌人一举一动，都要更加浪费力气，加倍力量上的损耗，从蛊师费力处获得"},
-  "隐鳞蛊":{n:"隐鳞蛊",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"由隐石蛊与鱼鳞蛊合练成，能力是隐身，可以连通身上的衣服一起隐身"},
-  "雾雀蛊":{n:"雾雀蛊",r:3,t:"移动",atk:34,def:11,fd:2.1,d:"是三转中，十分珍稀的侦察蛊，能将雾气凝成燕雀，环绕着方圆四周飞行，侦察周围，范围很广"},
-  "霜妖蛊":{n:"霜妖蛊",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"冰道最热门的三大变身类蛊，能将血肉化为寒冰，此蛊威能强大，在三转蛊虫中鼎鼎有名，但是使用过度，反会损伤自己。轻微症状是关"},
-  "骨翼蛊":{n:"骨翼蛊",r:3,t:"辅助",atk:29,def:17,fd:2.1,d:"辅助类蛊虫，形如一根羽毛，洁白无瑕，通体骨质，轻如鸿毛，由三转消耗蛊无足鸟与九宫花、问鼎石、金乌流精、寒冰草等材料合炼获"},
-  "鹰扬蛊":{n:"鹰扬蛊",r:3,t:"移动",atk:34,def:11,fd:2.1,d:"由三转的鹰翼蛊晋升而来"},
-  "东窗蛊":{n:"东窗蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"四转信道，形如瓢虫，但背上甲壳却是方形，宛若窗棂，专门储存消息之用"},
-  "推杯换盏蛊":{n:"推杯换盏蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"为盗天魔尊原创，由四转的金杯银盏蛊，结合四转旁推侧引蛊，四转移步换形蛊，合炼而成，两只蛊一只上金下银杯，一只上银下金盏。"},
-  "水像蛊":{n:"水像蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"四转珍稀蛊，能将自身的形象凝成水像"},
-  "水迹蛊":{n:"水迹蛊",r:4,t:"移动",atk:62,def:21,fd:2.8,d:"提升的速度，几乎可以媲美一些四转蛊。唯一的缺陷是，脚印会含有水迹，便于追踪。同时会沾湿鞋子"},
-  "浪迹江湖蛊":{n:"浪迹江湖蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"由四转浪迹蛊合炼而成，能在水面快速行走"},
-  "睡伏蛊":{n:"睡伏蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"四转蛊虫，但藏匿效果很出众，几乎可以媲美五转。只是此蛊有一个弊端，一旦发动，就会令蛊师陷入睡眠之中。睡眠越深，潜伏起来的"},
-  "鬼脸蛊":{n:"鬼脸蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"四转魂道蛊虫，能对魂魄造成巨大的冲击。一般寄生在鬼脸葵上"},
-  "鹰翼蛊":{n:"鹰翼蛊",r:4,t:"移动",atk:62,def:21,fd:2.8,d:"能在空中随意转折，更加称心如意。飞行高度和速度，和在北原被限制的四转骨翼蛊差不多"},
-  "麻木蛊":{n:"麻木蛊",r:4,t:"辅助",atk:51,def:31,fd:2.8,d:"是四转珍稀蛊，价值可媲美五转。一旦蛊师中招，全身麻痹，几乎动弹不得。虽然持续的时间很短，但在激烈的战斗中，却是十分要命的"},
-  "黄金舍利蛊":{n:"黄金舍利蛊",r:4,t:"攻击",atk:103,def:15,fd:2.8,d:"能直接提升四转蛊师一个小境界，在信王传承处获得"},
-  "三更蛊":{n:"三更蛊",r:5,t:"攻击",atk:163,def:24,fd:3.5,d:"此蛊高达五转，能令时间加速三倍。用一次就没有了，是消耗类的蛊虫。它作用在蛊师身上，会在胸口形成银色三角形的纹身"},
-  "乞丐蛊":{n:"乞丐蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"五转人道，使用后变作乞丐。方源分身房睇长自爆后，意志便寄宿于此蛊中"},
-  "地魁尸蛊":{n:"地魁尸蛊",r:5,t:"移动",atk:98,def:33,fd:3.5,d:"乃是斩杀地魁兽，抽经扒皮获得主材，集合数十种蛊虫，再用地底深处九百里下的阴土，以及数百年份的山吸草、晦潮花种种炼成。虽然"},
-  "大侠蛊":{n:"大侠蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"五转人道，催动后大侠蛊立即飞出去，落到地上化为一位大侠"},
-  "奴隶蛊":{n:"奴隶蛊",r:5,t:"攻击",atk:163,def:24,fd:3.5,d:"能控制五转蛊师为己所用"},
-  "摄心蛊":{n:"摄心蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"五转智道，用了之后，能摄取目标的心神，令目标恍惚，暂时失去洞察和思考的能力。若是搭配其他蛊虫，就能更进一步，形成杀招。摄"},
-  "斗空蛊":{n:"斗空蛊",r:5,t:"攻击",atk:163,def:24,fd:3.5,d:"五转宇道，一旦催动，便能将敌我双方拉入到另一个空间中去，在那里，敌我双方进行死战，只有分出了胜负，或者等时间结束，也就是"},
-  "星念蛊":{n:"星念蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"五转智道，可以将念头形成星念产出，进行不断融合分化，帮助蛊师推算"},
-  "正义蛊":{n:"正义蛊",r:5,t:"增幅",atk:89,def:49,fd:3.5,d:"五转人道，可以极大地增幅自身。要催动此蛊，除了真元之外，还须得蛊师心中坚信自己就是正义的一方"},
-  "水幕天华蛊":{n:"水幕天华蛊",r:5,t:"防御",atk:57,def:146,fd:3.5,d:"一经使用，就化为一面巨大的圆球水罩。水罩防御卓越，甚至可挡五转蛊的攻伐。但其有个巨大的弊端，那就是无法移动，无法停止。水"},
-  "火焰披风蛊":{n:"火焰披风蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"五转炎道，一旦用了，全身燃起熊熊烈焰，火焰无害，但却效果十分华丽，拉风得紧"},
-  "狼魂蛊":{n:"狼魂蛊",r:5,t:"控制",atk:81,def:41,fd:3.5,d:"可以将蛊师的灵魂转为了狼人魂，更方便控制狼。一到五转都有，形状只有大拇指大小，仿佛一只狼形的灰色小布偶，默默地散发出幽蓝"},
-  "紫晶舍利蛊":{n:"紫晶舍利蛊",r:5,t:"攻击",atk:163,def:24,fd:3.5,d:"瞬间提升一个小境界，只对五转蛊师有效，在仙鹤门处购买"},
-  "群力蛊":{n:"群力蛊",r:5,t:"辅助",atk:81,def:49,fd:3.5,d:"力道蛊虫，可集群力于一身"},
-  "乌七蛊":{n:"乌七蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"鬼魂类蛊虫，其形椭圆，如同黑色雨花石。但表面上印有七道白色纹路，风格诡异阴魅，此蛊一旦催动，就会弥漫黑色烟气。六转以下的"},
-  "乐山乐水蛊":{n:"乐山乐水蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"智道仙蛊，可以产生乐意，辅助思考，是七转蛊虫近水楼台的核心蛊虫之一。 平步青云蛊 ；六转云道，尤其擅长上下升降。 连运："},
-  "乐师蛊":{n:"乐师蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"六转人道，古霆在大衍阵所悟，基于本命乐师蛊。乐师主修人道，兼修音道。被方源抢炼后又毁掉，后被古霆炼出。"},
-  "单刀蛊":{n:"单刀蛊",r:6,t:"防御",atk:83,def:213,fd:4.2,d:"此蛊威能独到，一旦催发，便有一定可能无视同级的防御。乃是由蛊仙刀魔所创。形体特殊，只是一抹刀刃寒光，非得寄居在刀上才可。"},
-  "小家子气蛊":{n:"小家子气蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"上古气道蛊虫，能够汲取天地中的各种气，储藏起来，六转之时，便可升为仙蛊大家之气"},
-  "山盟蛊":{n:"山盟蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"使用时，需要面对一座高山进行立誓，一旦违背誓言，就会化为灰灰，彻底灭绝。但只要将对应的高山摧毁，那么誓言就会失效了"},
-  "浪迹天涯蛊":{n:"浪迹天涯蛊",r:6,t:"移动",atk:142,def:47,fd:4.2,d:"六转水道，可用于移动，在江湖河海环境下催动效果最佳，是七转蛊虫近水楼台的核心蛊虫之一。 力贯千钧： 六转力道，可增长蛊师"},
-  "神游蛊":{n:"神游蛊",r:6,t:"攻击",atk:236,def:35,fd:4.2,d:"只要喝下天底下四种极品美酒，就能在身体中凝成神游蛊。此蛊可带人遨游天地，无处不到。但催动时，须得人酒醉神迷，同时到达的地"},
-  "虚情假意蛊":{n:"虚情假意蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"六转智道，可产生虚情假意，用于男女之交。儿女情长蛊；六转智道，为巨阳仙尊早年所用，可吸引异性"},
-  "血颅蛊":{n:"血颅蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"血海九道真传之一，可以提升资质，弊端仍旧是需要屠戮血亲。蛊师修为越高，屠戮血亲的规模就越巨大，甚至需要屠戮蛊仙血亲，后被"},
-  "财富蛊":{n:"财富蛊",r:6,t:"攻击",atk:236,def:35,fd:4.2,d:"在《人祖传》中有载，它是由蓝海海水、人祖双手、忧患蛊、辛苦蛊、悲伤蛊、智慧蛊、愚蠢蛊参与进来，才炼出的蛊虫。可以消耗自身"},
-  "贼人蛊":{n:"贼人蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"六转人道，一到六转都有。使用后忽隐忽现，身影在混乱的战场上如鱼得水。后六转被方源抢炼，是方源抢炼的人道仙蛊中唯一被方源留"},
-  "铁冠鹰力蛊":{n:"铁冠鹰力蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"六转力道，可以得到铁冠鹰飞禽之力"},
-  "阵旗蛊":{n:"阵旗蛊",r:6,t:"辅助",atk:118,def:71,fd:4.2,d:"七转阵道，统摄一座布置好的蛊阵。蛊仙催动阵旗蛊，可以将一座布置好的蛊阵，直接收到阵旗蛊中去。然后，在一定的视线内，蛊仙就"},
-  "七面威风蛊":{n:"七面威风蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转风道，可升炼为八面威风蛊"},
-  "主仆蛊":{n:"主仆蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转奴道，形如蚂蚁，上半身大而光亮，下半身小而黯淡，前足肢虚弱短小，后足肢却是有力修长。 弯光台： 光道七转仙蛊屋，通体"},
-  "刃蛊":{n:"刃蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转仙蛊，在《人祖传》中有载，剑道、刀道皆是以此蛊为基础。也是杀招“光阴飞刃”的核心蛊。"},
-  "剑足龙蜈蛊":{n:"剑足龙蜈蛊",r:7,t:"防御",atk:113,def:292,fd:4.9,d:"七转仙蛊，长达七里，蜈身龙首。数不清的足肢，都蕴藏剑道道痕，使得它随身携带成千上万只利剑。一旦缠绕住猎物，这些利剑上下左"},
-  "变异蛊":{n:"变异蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"八转变化道，狂蛮魔尊真传之一。这只仙蛊用于攻伐，威力颇大，能够让敌方的某一部分身躯反叛自身，碾压七转层次的存在，能带给太"},
-  "天机蛊":{n:"天机蛊",r:7,t:"攻击",atk:324,def:49,fd:4.9,d:"七转天道，方源天道宗师后升炼为九转。可以侦测天意的想法，刺探出灾劫内容，可以令蛊仙直接询问天地答案。只要是在天地中发生的"},
-  "成竹":{n:"成竹",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转木道，此蛊的身体与鞘翅都非常柔软，腹部有六块腹板，尾端放光，光辉碧绿深沉。是杀招”因果神树“、“成竹在胸”的核心蛊"},
-  "排难蛊":{n:"排难蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"运道仙蛊，此蛊能够将王庭福地中的天劫地灾，都排遣到外界去。死期将至：律道蛊虫，能限定他人死期，死期一到，哪怕是蛊仙也会迎"},
-  "森林蛊":{n:"森林蛊",r:7,t:"防御",atk:113,def:292,fd:4.9,d:"七转木道，是青森大圣许多杀招的核心蛊"},
-  "爱意蛊":{n:"爱意蛊",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转智道仙蛊，可产生爱意。加上诸多凡蛊辅助可追踪到爱情仙蛊的具体位置。即便爱情仙蛊存在于某个仙窍之中，也无妨"},
-  "行空":{n:"行空",r:7,t:"辅助",atk:162,def:97,fd:4.9,d:"七转宇道，有转移腾挪的良效。影宗真传中就记载了相关内容，比如此蛊最初是被人在一头上古荒兽级的天马身上，捕捉到的"},
-  "阵图蛊":{n:"阵图蛊",r:7,t:"防御",atk:113,def:292,fd:4.9,d:"消耗类的蛊虫，阵图蛊中记录着蛊阵的详细内容，效用和阵盘蛊类似，但出错的概率比阵盘蛊要小很多。 顽固： 杀招“固运”改善前"},
-  "仇恨蛊":{n:"仇恨蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转仙蛊，在人祖传中有载。能帮助蛊仙够分辨出仇敌，持久不绝的仇恨让仇恨蛊不断提升。与雷电蛊叠加，能组成一记恐怖至极的杀招"},
-  "八面威风蛊":{n:"八面威风蛊",r:8,t:"治疗",atk:170,def:170,fd:5.6,d:"八转风道，可通过乾清一气炼制，武独秀生平三大憾事之一"},
-  "努力蛊":{n:"努力蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转力道，在《人祖传》中有载。是一个无形的硬硬的蛊，别人的努力是看不到的"},
-  "变通蛊":{n:"变通蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转变化道，狂蛮魔尊真传之一。是杀招“万物大同变”、“内息绿鱼变”的核心蛊"},
-  "学习蛊":{n:"学习蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转人道，在《人祖传》有记载，是仙蛊屋神帝城的核心之一。可与书山组成人道杀招“学无止境”，在蛊仙心中制造真意，造成各自境"},
-  "宙道蛊虫":{n:"宙道蛊虫",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"能令伤者的身体恢复到，原来的样子，为紫山真君之传承。后被方源升炼为八转"},
-  "定力蛊":{n:"定力蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转力道，在《人祖传》中有载，能镇压情绪。它是一只独角仙，宛若钢锭，盔甲厚实，体格粗壮"},
-  "应声虫":{n:"应声虫",r:8,t:"防御",atk:149,def:383,fd:5.6,d:"八转蛊虫，名列奇蛊榜前十，催发出声，但凡听到此声的存在，只要回应一声，都会沦为奴仆。而八转层次的应声虫，已可奴役八转蛊仙"},
-  "态度蛊":{n:"态度蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转变化道，在《人祖传》中有载，态度是心的面具。狂蛮魔尊真传之一，是杀招“奔雷黄鸟变”的核心蛊。亦是盗天魔尊杀招见面曾相"},
-  "松骨蛊":{n:"松骨蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"能在方圆五十里的范围内，松软一切生命的骨骼，在髅魔处获得"},
-  "雷电蛊":{n:"雷电蛊",r:8,t:"辅助",atk:213,def:128,fd:5.6,d:"八转雷道，在《人祖传》中有载。与雷电森林共生，与仇恨蛊叠加，能组成一记恐怖至极的杀招，威能可摧毁太古蓝天"},
-  "鸿运齐天蛊":{n:"鸿运齐天蛊",r:8,t:"攻击",atk:426,def:64,fd:5.6,d:"乃是一次性的消耗蛊。它无形无质，本就是一团恢弘气运，用寻常手段万难捕捉，由巨阳仙尊所炼，为八十八角真阳楼无上真传之一，被"},
-  "命运蛊":{n:"命运蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"由乐土仙尊提出，经巨阳仙尊最高成就九转运蛊与九转宿命蛊相融而成，得之即可掌握天意，无往不利",unique:true},
-  "天元宝皇莲":{n:"天元宝皇莲",r:9,t:"增幅",atk:298,def:163,fd:0,d:"天下奇蛊之一，十大奇蛊排第六位，由天元宝莲蛊晋升而来。乃是一片碧绿的荷叶，宛若釉质的表面，丰润光滑。在这荷叶中心，是一朵",unique:true},
-  "天网":{n:"天网",r:9,t:"辅助",atk:271,def:163,fd:0,d:"无一丝瑕疵。蜘蛛的八只触脚十分修长纤细，而身躯则显得娇小，被八脚支撑得高高。后被方源升炼为九转",unique:true},
-  "宝光蛊":{n:"宝光蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"可以用来测验物品的价值，物品的价值越高，显现而出的宝光就越盛大。其实际能力不只是鉴定，还可以用来探宝。多宝真人当年，就是",unique:true},
-  "宿命蛊":{n:"宿命蛊",r:9,t:"防御",atk:190,def:488,fd:0,d:"在《人祖传》中有载，顺天意而存，能编织万般网。世间的万事万物，都在这片网中，受到宿命的摆布和操控。它形如蜘蛛，黑白两色，",unique:true},
-  "春秋蝉":{n:"春秋蝉",r:9,t:"特殊",atk:271,def:163,fd:0,d:"十大奇蛊之一，光阴之河水维持生机，可逆转片刻光阴",unique:true},
-  "智慧蛊":{n:"智慧蛊",r:9,t:"攻击",atk:542,def:81,fd:0,d:"九转智道，在《人祖传》中有载。能令人获得无穷的智慧，但需要付出中年(寿命)作为代价使用。后在方源炼制天道道痕时被消耗掉",unique:true},
-  "爱情蛊":{n:"爱情蛊",r:9,t:"治疗",atk:217,def:217,fd:0,d:"在《人祖传》中有载，是最蛮不讲理的蛊。亦是灵缘斋的镇派仙蛊，得到此蛊认可的人，为灵缘斋当代仙子。此蛊无法被炼化，阳仙尊曾",unique:true},
-  "矩蛊":{n:"矩蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"在《人祖传》中有载，与规蛊合力能捕获天下所有的蛊，包括九转蛊，使用一次增加一个条件",unique:true},
-  "至尊仙胎蛊":{n:"至尊仙胎蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"不完美的至尊仙胎蛊，有弊端。非一次性蛊虫皆须餵养，九转至尊仙胎蛊虽为一次性蛊虫，但因其用後实际上是化为使用者的至尊仙体存",unique:true},
-  "衍化蛊":{n:"衍化蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"在《人祖传》中有载，人祖在临死之前，人祖取来十子尸体，又牺牲自己，一起投身衍化蛊，被它吃下肚子里去。大量的梦境，也循着食",unique:true},
-  "规蛊":{n:"规蛊",r:9,t:"辅助",atk:271,def:163,fd:0,d:"在《人祖传》中有载，与矩蛊合力能捕获天下所有的蛊，包括九转蛊，使用一次增加一个条件",unique:true}
+const ITEM={mifeng:{n:"蜂蜜",fd:2.4},shourou:{n:"兽肉",fd:5},caoyao:{n:"草药",fd:1.5},shoupi:{n:"兽皮",fd:0},zhuya:{n:"猪牙",fd:.9},lingye:{n:"灵液",fd:8}};
+const CLANS={
+  guyue:{n:"古月一族",gu:"月光蛊",bonus:{atk:1.15,hp:1.0,zy:1.0},d:"镇族蛊虫月光蛊，擅远程，攻击凌厉"},
+  xiongjia:{n:"熊家",gu:"熊力蛊",bonus:{atk:1.0,hp:1.25,zy:.95},d:"熊力蛊力大身沉，气血雄浑，耐打成性"},
+  baijia:{n:"白家",gu:"溪流蛊",bonus:{atk:.92,hp:1.0,zy:1.3},d:"溪流蛊绵长不绝，真元浑厚，续航无双"}
 };
-
-const ITEM_DB = {
-  mifeng:  {n:"蜂蜜", fd:2.2},
-  shourou: {n:"兽肉", fd:5.0},
-  caoyao:  {n:"草药", fd:1.5},
-  shoupi:  {n:"兽皮", fd:0},
-  zhuya:   {n:"猪牙", fd:0.8}
-};
-
-// 炼蛊配方：结果 => {材料, 需要转数}
-const RECIPES = [
-  {out:"血月蛊",   mat:{mifeng:5,  caoyao:3},                    r:1},
-  {out:"钢鬃蛊",   mat:{shourou:6, shoupi:3},                    r:1},
-  {out:"骨竹蛊",   mat:{caoyao:8,  shoupi:2},                    r:1},
-  {out:"冰刃蛊",   mat:{caoyao:6,  mifeng:6},                    r:2},
-  {out:"月影蛊",   mat:{mifeng:10, caoyao:10},                   r:2},
-  {out:"霜妖蛊",   mat:{shoupi:8,  caoyao:12},                   r:2},
-  {out:"鹰翼蛊",   mat:{shoupi:16, shourou:12},                  r:3},
-  {out:"水像蛊",   mat:{caoyao:20, mifeng:15},                   r:3},
-  {out:"狼魂蛊",   mat:{shourou:30,shoupi:30, zhuya:10},         r:4},
-  {out:"神游蛊",   mat:{mifeng:40, caoyao:40, shoupi:30},        r:5},
-  {out:"天机蛊",   mat:{shoupi:60, caoyao:60, mifeng:60,zhuya:30}, r:6},
-  {out:"鸿运齐天蛊",mat:{shoupi:100,caoyao:100,mifeng:100,zhuya:50}, r:7},
-  {out:"宿命蛊",   mat:{shoupi:200,caoyao:200,mifeng:200,zhuya:100}, r:8},
-  {out:"春秋蝉",   mat:{mifeng:250,caoyao:250,shoupi:250,zhuya:120}, r:9},
-  {out:"至尊仙胎蛊",mat:{shoupi:300,caoyao:300,mifeng:300,zhuya:150}, r:9}
+const MOBS=[
+ {n:"青茅野猪",hp:40,atk:8,drop:{shourou:2,zhuya:1},rk:1},
+ {n:"灰毛山狼",hp:55,atk:11,drop:{shoupi:2,shourou:1},rk:1},
+ {n:"林间毒蛇",hp:46,atk:13,drop:{caoyao:2},rk:1},
+ {n:"黑熊",hp:95,atk:17,drop:{shoupi:4,shourou:3},rk:2},
+ {n:"山魈鬼影",hp:160,atk:27,drop:{shoupi:6,caoyao:4},rk:2},
+ {n:"蛊修散人",hp:230,atk:39,drop:{mifeng:5,shoupi:5},rk:3},
+ {n:"邪修·血手",hp:380,atk:55,drop:{lingye:2,caoyao:8},rk:3},
+ {n:"古月叛徒",hp:620,atk:82,drop:{lingye:3,mifeng:10},rk:4},
+ {n:"南疆蛊将",hp:1100,atk:130,drop:{lingye:6,shoupi:20},rk:5},
+ {n:"逆流河兽",hp:1900,atk:200,drop:{lingye:10},rk:6},
+ {n:"中州长老",hp:3200,atk:320,drop:{lingye:18},rk:7},
+ {n:"天庭执事",hp:5600,atk:520,drop:{lingye:30},rk:8},
+ {n:"仙尊遗蜕",hp:9000,atk:850,drop:{lingye:50},rk:9}
+];
+const CHAPTERS=[
+ {n:"一 · 青茅开窍", d:"十五岁，行元泉，空窍初开。", goal:{t:"realm",v:1}, rw:{stones:20,item:{mifeng:5}}},
+ {n:"二 · 学堂演武", d:"与草人傀儡对练，让族人看见你的成色。", goal:{t:"kill",v:3}, rw:{stones:40,item:{caoyao:6}}},
+ {n:"三 · 山寨春猎", d:"春猎在即，先在山中攒下足够兽皮兽肉。", goal:{t:"item",k:"shoupi",v:8}, rw:{stones:60,item:{shourou:5}}},
+ {n:"四 · 二转之资", d:"族中长辈说，二转方可入内门。", goal:{t:"realm",v:2}, rw:{stones:100,item:{lingye:2}}},
+ {n:"五 · 炼蛊成手", d:"亲手炼出一只属于自己的蛊。", goal:{t:"craft",v:1}, rw:{stones:120,item:{mifeng:15}}},
+ {n:"六 · 三转立身", d:"三转蛊师，在南疆已算一号人物。", goal:{t:"realm",v:3}, rw:{stones:200,item:{lingye:3}}},
+ {n:"七 · 血手之祸", d:"斩尽来犯的邪修，护住寨子。", goal:{t:"kill",v:10}, rw:{stones:300,item:{lingye:5}}},
+ {n:"八 · 四转破关", d:"四转，方称一声蛊将。", goal:{t:"realm",v:4}, rw:{stones:400,item:{lingye:6}}},
+ {n:"九 · 五转逆流", d:"逆流河畔，多少蛊师折在此处。", goal:{t:"realm",v:5}, rw:{stones:600,item:{lingye:10}}},
+ {n:"十 · 六转神游", d:"神游蛊成，神魂可离体三丈。", goal:{t:"realm",v:6}, rw:{stones:900,item:{lingye:15}}},
+ {n:"十一 · 七转天机", d:"天机蛊在手，能窥一线天机。", goal:{t:"realm",v:7}, rw:{stones:1400,item:{lingye:22}}},
+ {n:"十二 · 八转鸿运", d:"鸿运齐天，气数加身。", goal:{t:"realm",v:8}, rw:{stones:2000,item:{lingye:30}}},
+ {n:"十三 · 九转永生", d:"九转之上，是永生，还是另一重牢笼。", goal:{t:"realm",v:9}, rw:{stones:4000,item:{lingye:50}}}
 ];
 
-// 敌人
-const MOBS = [
-  {n:"野猪",      hp:38,  atk:7,  drop:{shourou:2,zhuya:1}},
-  {n:"山狼",      hp:52,  atk:10, drop:{shoupi:2,shourou:1}},
-  {n:"毒蛇",      hp:44,  atk:13, drop:{caoyao:2}},
-  {n:"野熊",      hp:90,  atk:16, drop:{shoupi:4,shourou:3}},
-  {n:"山魈",      hp:150, atk:26, drop:{shoupi:6,caoyao:4}},
-  {n:"蛊修·散人", hp:220, atk:38, drop:{mifeng:5,shoupi:5}},
-  {n:"蛊修·长老", hp:520, atk:70, drop:{mifeng:12,caoyao:10}}
-];
-
-/* ============ 状态 ============ */
-let S = null;
-const KEY = "gudao9_save_v1";
-
-function newState(){
-  return {
-    name:"",
-    opened:false,
-    fen:0,
-    realm:1,
-    progress:0,
-    zhenyuan:0,
-    hp:100, hpMax:100,
-    stones:0,
-    items:{mifeng:8, shourou:4, caoyao:6, shoupi:2, zhuya:1},
-    gu:[],
-    day:1,
-    logs:[],
-    uid:1,
-    dead:false
-  };
-}
-
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function load(){
-  try{
-    const raw = localStorage.getItem(KEY);
-    if(raw){ S = JSON.parse(raw); return true; }
-  }catch(e){}
-  return false;
-}
-
-/* ============ 工具 ============ */
-function toast(msg){
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("on");
-  clearTimeout(el._t);
-  el._t = setTimeout(()=>el.classList.remove("on"), 1700);
-}
-function log(msg){
-  S.logs.unshift(msg);
-  if(S.logs.length > 40) S.logs.length = 40;
-}
-function needProgress(){ return Math.round(45 * Math.pow(S.realm, 1.45)); }
-function guAtk(g){
-  const d = GU_DB[g.id];
-  if(!d) return 0;
-  return d.atk * (g.refine/100) * (0.9 + g.count*0.1);
-}
-function totalAtk(){
-  let a = 0;
-  for(const g of S.gu) a += guAtk(g);
-  a += S.realm * 6;
-  return Math.round(a);
-}
-function totalDef(){
-  let d = 0;
-  for(const g of S.gu) if(GU_DB[g.id]) d += GU_DB[g.id].def * (g.refine/100);
-  d += S.realm * 3;
-  return Math.round(d);
-}
-function findGu(id){ return S.gu.find(g=>g.id===id); }
-
-/* ============ 主流程 ============ */
-function openAperture(){
-  const v = Math.floor(Math.random()*100)+1;
-  S.fen = v;
-  S.opened = true;
-  S.zhenyuan = v;
-  S.hpMax = 80 + Math.round(v*0.5);
-  S.hp = S.hpMax;
-  // 送给玩家三选一，这里直接给熊力蛊（可后续改成选择）
-  addGu("熊力蛊", 1, 100, 80);
-  log(`开窍之日，资质${fenGrade(v)}（${v}）。空窍既成，本命蛊入体。`);
-  save(); render();
-  toast("开窍成功，资质 " + v);
-}
-
-function fenGrade(v){
-  if(v>=95) return "天灵";
-  if(v>=85) return "甲等";
-  if(v>=70) return "乙等";
-  if(v>=50) return "丙等";
-  return "丁等";
-}
-
-function addGu(id, count, refine, satiety){
-  const d = GU_DB[id];
-  if(!d) return false;
-  const ex = findGu(id);
-  if(ex){
-    if(d.unique) return false;
-    ex.count += (count||1);
-    return true;
-  }
-  S.gu.push({
-    id:id, uid:S.uid++, count:count||1,
-    refine: refine===undefined?100:refine,
-    satiety: satiety===undefined?90:satiety,
-    benming: S.gu.length===0, bound:true
-  });
+let S=null,B=null,tab="gu";
+const KEY="gudao_v2";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return true}}catch(e){}return false}
+function toast(m){const e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+function log(m){S.logs.unshift(m);if(S.logs.length>50)S.logs.length=50}
+function need(){return Math.round(45*Math.pow(S.realm,1.42))}
+function guInfo(id){return IDX[id]||{n:id,r:1,t:"",d:"来历不明"}}
+function findGu(id){return S.gu.find(g=>g.id===id)}
+function gAtk(g){const d=guInfo(g.id);const base=Math.max(3,6*Math.pow(d.r,2.05));return base*(g.refine/100)*(0.8+g.count*0.2)}
+function gDef(g){const d=guInfo(g.id);return Math.max(1,6*Math.pow(d.r,2.05)*0.3)*(g.refine/100)}
+function totAtk(){let a=S.realm*7;for(const g of S.gu)a+=gAtk(g);return Math.round(a*S.bonus.atk)}
+function totDef(){let d=S.realm*4;for(const g of S.gu)d+=gDef(g);return Math.round(d)}
+function addGu(id,cnt,ref,sat){
+  const info=guInfo(id);if(!IDX[id])return false;
+  const ex=findGu(id);
+  if(ex){if(info.r>=9)return false;ex.count+=(cnt||1);return true}
+  S.gu.push({id:id,uid:S.uid++,count:cnt||1,refine:ref===undefined?100:ref,satiety:sat===undefined?90:sat,benming:S.gu.length===0});
+  S.dex[id]=1;
   return true;
 }
-
 function dayPass(n){
-  n = n||1;
+  n=n||1;
   for(let i=0;i<n;i++){
     S.day++;
-    for(const g of S.gu){
-      const d = GU_DB[g.id];
-      if(!d) continue;
-      if(d.unique && d.fd===0) continue; // 九转不吃东西
-      g.satiety -= d.fd * 4;
-      if(g.satiety <= 0){
-        g.satiety = 0;
-        g.refine = Math.max(0, g.refine - 8);
-        if(g.refine <= 0){
-          log(`<span class=red>${d.n}饥饿太久，化为一滩血水。</span>`);
-          S.gu = S.gu.filter(x=>x!==g);
-          render(); return;
-        }
-      }
+    for(const g of [...S.gu]){
+      const d=guInfo(g.id);
+      if(d.r>=9)continue;
+      g.satiety-=d.r*3.2;
+      if(g.satiety<=0){g.satiety=0;g.refine=Math.max(0,g.refine-7);
+        if(g.refine<=0){log(`<span class=red>${d.n}饥饿太久，化为一滩血水。</span>`);S.gu=S.gu.filter(x=>x!==g)}}
     }
+    S.zhenyuan=Math.min(S.zyMax,S.zhenyuan+Math.round(2+S.realm*1.5));
+    S.hp=Math.min(S.hpMax,S.hp+S.realm*2);
   }
 }
-
-function feedGu(id, itemKey){
-  const g = findGu(id), item = ITEM_DB[itemKey];
-  if(!g || !item) return;
-  if(!S.items[itemKey] || S.items[itemKey]<=0){ toast("囊中无此物"); return; }
-  S.items[itemKey]--;
-  g.satiety = Math.min(120, g.satiety + item.fd*12);
-  toast(`喂了${item.n}，饱食 +${Math.round(item.fd*12)}`);
-  save(); render();
+function newState(name,clanKey){
+  const c=CLANS[clanKey];
+  return {name:name,clan:clanKey,fen:0,realm:1,progress:0,zhenyuan:40,zyMax:60,
+    hp:100,hpMax:100,stones:0,items:{mifeng:8,shourou:3,caoyao:6,shoupi:2,zhuya:1},
+    gu:[],day:1,logs:[],uid:1,dead:false,dex:{},kills:0,crafted:0,
+    chapter:0,chapterDone:false,bonus:{atk:c.bonus.atk,hp:c.bonus.hp,zy:c.bonus.zy}};
 }
 
+/* ---------- 开窍 ---------- */
+function openAperture(name,clanKey){
+  S=newState(name,clanKey);
+  S.fen=Math.floor(Math.random()*60)+40;
+  S.zhenyuan=Math.round(S.fen*0.8);
+  S.zyMax=Math.round(50+S.fen*0.5);
+  S.hpMax=Math.round((80+S.fen*0.6)*S.bonus.hp);
+  S.hp=S.hpMax;
+  addGu(CLANS[clanKey].gu,1,100,90);
+  log(`<span class=jade>空窍洞开，资质${fenGrade(S.fen)}（${S.fen}）。${CLANS[clanKey].n}本命蛊入体。</span>`);
+  save();tab="gu";render();
+  toast("开窍成功 · "+fenGrade(S.fen));
+}
+function fenGrade(v){return v>=95?"天灵":v>=85?"甲等":v>=70?"乙等":v>=55?"丙等":"丁等"}
+
+/* ---------- 行动 ---------- */
 function meditate(){
-  if(S.dead) return;
-  const gain = Math.round((12 + S.realm*8) * (0.6 + S.fen/100));
-  S.progress += gain;
-  S.zhenyuan += Math.round(4 + S.realm);
-  dayPass(1);
-  log(`打坐一日，修为 +${gain}。`);
-  save(); render();
-}
-
-function breakthrough(){
-  const need = needProgress();
-  if(S.progress < need){ toast("修为不足"); return; }
-  if(S.realm >= 9){ toast("已是九转，前路已尽"); return; }
-  S.progress -= need;
-  S.realm++;
-  S.hpMax += 60 + S.realm*20;
-  S.hp = S.hpMax;
-  log(`<span class=gold>破境成功——踏入${REALM_NAME[S.realm]}！</span>`);
-  if(S.realm===9){ log(`<span class=gold>九转既成，天地间再无遮拦。</span>`); }
-  save(); render();
-  toast("突破！" + REALM_NAME[S.realm]);
-}
-
-/* ============ 探索与战斗 ============ */
-function explore(){
-  if(S.dead) return;
-  dayPass(1);
-  const roll = Math.random();
-  if(roll < 0.30){
-    // 采集
-    const kn = ["mifeng","caoyao","shoupi","shourou"][Math.floor(Math.random()*4)];
-    const n = 1 + Math.floor(Math.random()*3);
-    S.items[kn] = (S.items[kn]||0) + n;
-    log(`山中采得${ITEM_DB[kn].n} ×${n}。`);
-    save(); render();
-  } else if(roll < 0.85){
-    let pool = MOBS.filter(m=>m.atk <= totalAtk()*1.6 + 20);
-    if(pool.length===0) pool = [MOBS[0]];
-    const mob = pool[Math.floor(Math.random()*pool.length)];
-    fight(mob);
-  } else if(roll > 0.985 && S.realm >= 4){
-    const JIU = ["宿命蛊","智慧蛊","至尊仙胎蛊","爱情蛊","衍化蛊","命运蛊","矩蛊","规蛊","天元宝皇莲","宝光蛊","天网","春秋蝉"];
-    const avail = JIU.filter(x=>!findGu(x));
-    if(avail.length){
-      const got = avail[Math.floor(Math.random()*avail.length)];
-      addGu(got,1,100,120);
-      log(`<span class=gold>山腹深处撞见上古遗迹，得仙蛊：「${got}」！</span>`);
-    } else {
-      S.stones += 80;
-      log("遗迹中只余元石 ×80。");
-    }
-  } else {
-    const st = 5 + Math.floor(Math.random()*20);
-    S.stones += st;
-    log(`拾得零星元石 ×${st}。`);
-    save(); render();
-  }
-}
-
-function fight(mob){
-  let myHp = S.hp, mobHp = mob.hp, turn = 0, lines = [];
-  const myAtk = totalAtk(), myDef = totalDef();
-  while(myHp > 0 && mobHp > 0 && turn < 40){
-    turn++;
-    // 我打
-    const dmg = Math.max(1, Math.round(myAtk * (0.85+Math.random()*0.3) - mob.atk*0.3));
-    mobHp -= dmg;
-    if(mobHp <= 0) break;
-    // 敌打
-    const back = Math.max(1, Math.round(mob.atk * (0.85+Math.random()*0.3) - myDef));
-    myHp -= back;
-  }
-  S.hp = Math.max(0, myHp);
-  if(mobHp <= 0){
-    const parts = [];
-    for(const k in mob.drop){
-      const n = mob.drop[k] + Math.floor(Math.random()*2);
-      S.items[k] = (S.items[k]||0) + n;
-      parts.push(`${ITEM_DB[k].n}×${n}`);
-    }
-    const pr = 6 + Math.floor(mob.atk*0.5);
-    S.progress += pr;
-    log(`斩${mob.n}，得${parts.join("、")}，修为 +${pr}。`);
-  } else if(S.hp <= 0){
-    S.dead = true;
-    log(`<span class=red>死于${mob.n}之手。道途至此而绝。</span>`);
-  } else {
-    log(`与${mob.n}缠斗不通，负伤退走。`);
-  }
-  save(); render();
-}
-
-/* ============ 炼蛊 ============ */
-function canCraft(rc){
-  if(S.realm < rc.r) return false;
-  for(const k in rc.mat) if((S.items[k]||0) < rc.mat[k]) return false;
-  return true;
-}
-function craft(rc){
-  if(!canCraft(rc)){ toast("材料或境界不足"); return; }
-  for(const k in rc.mat) S.items[k] -= rc.mat[k];
-  const d = GU_DB[rc.out];
-  if(findGu(rc.out) && d.unique){ toast("此蛊独一无二"); return; }
-  addGu(rc.out, 1, 100, 100);
-  log(`<span class=gold>炼成${d.n}。</span>`);
-  save(); render();
-  toast("炼成 " + d.n);
-}
-
-/* ============ 渲染 ============ */
-let tab = "gu";
-function render(){
-  const main = document.getElementById("main");
-  if(!S.opened){ main.innerHTML = renderOpen(); return; }
-  document.getElementById("hdt").textContent = S.name ? `${S.name}` : "蛊道·九转";
-  document.getElementById("hds").textContent =
-    `${REALM_NAME[S.realm]} · 资质${S.fen} · 第${S.day}日 · 战力${totalAtk()}`;
-
-  if(tab==="gu") main.innerHTML = renderGu();
-  else if(tab==="bag") main.innerHTML = renderBag();
-  else if(tab==="explore") main.innerHTML = renderExplore();
-  else main.innerHTML = renderInfo();
-}
-
-function renderOpen(){
-  return `
-  <div class="card">
-    <h3>开窍</h3>
-    <p class="muted">十五岁，家族学堂。今日行元泉，看空窍能开几成。</p>
-    <p class="sm muted">资质越高，真元越厚，修行越快。</p>
-  </div>
-  <input class="namein" id="nm" placeholder="道号（如：盘古）" value="">
-  <button class="act" onclick="doOpen()">行元泉·开窍</button>
-  `;
-}
-function doOpen(){
-  const v = document.getElementById("nm").value.trim();
-  S.name = v || "无名";
-  openAperture();
-}
-
-function bar(v,max,cls){
-  const w = Math.max(0, Math.min(100, v/max*100));
-  return `<div class="bar ${cls}"><i style="width:${w}%"></i></div>`;
-}
-
-function renderGu(){
-  if(S.gu.length===0){
-    return `<div class="card"><h3>空窍</h3><p class="muted">空窍之中空空荡荡，一只蛊也没有。</p></div>` + renderLogCard();
-  }
-  let h = `<div class="card"><h3>空窍 · ${S.gu.length}蛊</h3>`;
-  for(const g of S.gu){
-    const d = GU_DB[g.id] || {n:g.id, r:1, d:"来历不明", atk:0, def:0};
-    const cls = d.r===9 ? "r9" : ("r"+Math.min(3,d.r));
-    h += `<div class="gurow">
-      <div class="guico ${cls}">${d.r}</div>
-      <div style="flex:1;min-width:0">
-        <div>${d.n}${g.count>1?` <span class="gold">×${g.count}</span>`:""}${g.benming?' <span class="sm jade">本命</span>':""}</div>
-        <div class="sm muted">${d.d||""}</div>
-        <div class="sm muted">炼化 ${g.refine.toFixed(0)}% · 饱食 ${Math.round(g.satiety)}</div>
-        ${bar(g.satiety,120,"sat")}
-      </div>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <button class="mini" onclick="feedMenu('${g.id}')">喂</button>
-      </div>
-    </div>`;
-  }
-  h += `</div>` + renderLogCard();
-  return h;
-}
-
-function feedMenu(id){
-  const items = Object.keys(S.items).filter(k=>S.items[k]>0 && ITEM_DB[k].fd>0);
-  if(items.length===0){ toast("囊中无可喂之物"); return; }
-  const msg = items.map(k=>`${ITEM_DB[k].n}(${S.items[k]})`).join(" / ");
-  const pick = prompt(`喂什么？\n${msg}\n\n输入名字：`, ITEM_DB[items[0]].n);
-  if(!pick) return;
-  const key = items.find(k=>ITEM_DB[k].n===pick.trim());
-  if(!key){ toast("没有这样东西"); return; }
-  feedGu(id, key);
-}
-
-function renderBag(){
-  let h = `<div class="card"><h3>囊中</h3>`;
-  h += `<div class="gurow"><div style="flex:1">元石</div><div class="gold">${S.stones}</div></div>`;
-  let any = false;
-  for(const k in S.items){
-    if(S.items[k] <= 0) continue;
-    any = true;
-    h += `<div class="gurow"><div style="flex:1">${ITEM_DB[k]?ITEM_DB[k].n:k}</div><div>${S.items[k]}</div></div>`;
-  }
-  if(!any) h += `<p class="muted">空空如也。</p>`;
-  h += `</div>`;
-
-  h += `<div class="card"><h3>蛊方</h3>`;
-  for(const rc of RECIPES){
-    const d = GU_DB[rc.out];
-    const ok = canCraft(rc);
-    const mats = Object.keys(rc.mat).map(k=>{
-      const have = S.items[k]||0, need = rc.mat[k];
-      return `<span class="${have>=need?'jade':'red'}">${ITEM_DB[k].n}${have}/${need}</span>`;
-    }).join("、");
-    h += `<div style="padding:8px 0;border-bottom:1px solid #241f19">
-      <div>${d.n} <span class="sm muted">(${REALM_NAME[rc.r]}可炼)</span></div>
-      <div class="sm muted" style="margin:3px 0">${mats}</div>
-      <button class="mini" ${ok?"":"disabled"} onclick="craftOne(${RECIPES.indexOf(rc)})">炼制</button>
-    </div>`;
-  }
-  h += `</div>` + renderLogCard();
-  return h;
-}
-function craftOne(i){ craft(RECIPES[i]); }
-
-function renderExplore(){
-  let h = `<div class="card"><h3>行动</h3>
-    <div class="muted sm">气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>
-    ${bar(S.hp,S.hpMax,"hp")}
-    <div class="muted sm">战力 ${totalAtk()} · 护体 ${totalDef()}</div>
-  </div>`;
-  if(S.dead){
-    h += `<div class="card"><h3 class="red">道消</h3>
-      <p class="muted">你已身死，道途断绝。</p>
-      <button class="act" onclick="resetAll()">重开一世</button></div>`;
-    return h;
-  }
-  h += `<button class="act" onclick="meditate()">打坐修行（一日）</button>`;
-  h += `<button class="act" onclick="explore()">入山探路（一日）</button>`;
-  h += `<button class="act" onclick="rest()">静养疗伤（一日）</button>`;
-  h += `<button class="act" onclick="seclude()">闭关七日（修为大涨）</button>`;
-  h += renderLogCard();
-  return h;
+  if(S.dead)return;
+  const g=Math.round((12+S.realm*9)*(0.55+S.fen/100));
+  S.progress+=g;dayPass(1);log(`打坐一日，修为 +${g}。`);save();checkChapter();render();
 }
 function seclude(){
-  if(S.dead) return;
-  const gain = Math.round((12 + S.realm*8) * (0.6 + S.fen/100) * 7);
-  S.progress += gain;
-  S.zhenyuan += Math.round((4+S.realm)*7);
-  dayPass(7);
-  log(`闭关七日，修为 +${gain}。`);
-  save(); render();
+  if(S.dead)return;
+  const g=Math.round((12+S.realm*9)*(0.55+S.fen/100)*7);
+  S.progress+=g;dayPass(7);log(`闭关七日，修为 +${g}。`);save();checkChapter();render();
 }
 function rest(){
-  S.hp = Math.min(S.hpMax, S.hp + S.hpMax*0.35);
+  S.hp=Math.min(S.hpMax,S.hp+S.hpMax*0.4);dayPass(1);log("静养一日，伤势稍复。");save();render();
+}
+function explore(){
+  if(S.dead)return;
   dayPass(1);
-  log("闭门静养，伤势稍复。");
-  save(); render();
-}
-
-function renderInfo(){
-  const need = needProgress();
-  let h = `<div class="card"><h3>${S.name||"无名"}</h3>
-    <div class="muted sm">${REALM_NAME[S.realm]} · 资质${fenGrade(S.fen)}（${S.fen}）</div>
-    <div class="muted sm">真元 ${Math.round(S.zhenyuan)}</div>
-    <div class="muted sm">气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>
-    ${bar(S.hp,S.hpMax,"hp")}
-    <div class="muted sm">修为 ${Math.floor(S.progress)}/${need}</div>
-    ${bar(S.progress,need,"prog")}
-  </div>`;
-  const ok = S.progress >= need && S.realm < 9;
-  h += `<button class="act" ${ok?"":"disabled"} onclick="breakthrough()">
-    ${S.realm>=9?"已至九转":"破境 · 入"+REALM_NAME[S.realm+1]}</button>`;
-  h += `<div class="card"><h3>九转之路</h3>`;
-  for(let i=1;i<=9;i++){
-    const cur = i===S.realm;
-    h += `<div class="sm" style="padding:3px 0;color:${cur?'#d4b06a':'#6f6558'}">
-      ${cur?"▸ ":"　"}${REALM_NAME[i]}${cur?"　← 当前":""}</div>`;
+  const r=Math.random();
+  if(r<0.28){
+    const ks=["mifeng","caoyao","shoupi","shourou","lingye"];
+    const k=ks[Math.floor(Math.random()*ks.length)];
+    const n=1+Math.floor(Math.random()*3);
+    S.items[k]=(S.items[k]||0)+n;
+    log(`山中采得${ITEM[k].n} ×${n}。`);
+  }else if(r<0.93){
+    const pool=MOBS.filter(m=>m.rk<=Math.max(1,S.realm+1));
+    const mob=pool[Math.floor(Math.random()*pool.length)]||MOBS[0];
+    save();
+    startBattle(mob);
+    return;
+  }else{
+    const pool=(window.GU_ALL||[]).filter(x=>x[1]<=S.realm&&!S.dex[x[0]]);
+    if(pool.length){
+      const pick=pool[Math.floor(Math.random()*pool.length)];
+      S.dex[pick[0]]=1;
+      S.items.lingye=(S.items.lingye||0)+1;
+      log(`偶得残卷，识得蛊虫「${pick[0]}」，另得灵液 1。`);
+    }else{S.items.lingye=(S.items.lingye||0)+2;log("拾得灵液 2。")}
   }
-  h += `</div>`;
-  h += renderLogCard();
-  return h;
+  save();checkChapter();render();
 }
 
-function renderLogCard(){
-  if(!S.logs.length) return "";
-  let h = `<div class="card"><h3>纪事</h3><div class="log">`;
-  for(const l of S.logs.slice(0,12)) h += `<p>${l}</p>`;
-  h += `</div></div>`;
-  return h;
+/* ---------- 战斗 ---------- */
+function startBattle(mob){
+  B={mob:mob,ehp:mob.hp,emax:mob.hp,mhp:S.hp,lines:[],turn:0,guard:false};
+  document.getElementById("battle").classList.add("on");
+  renderBattle();
+}
+function bLog(t){B.lines.unshift(t);if(B.lines.length>30)B.lines.length=30}
+function renderBattle(){
+  if(!B)return;
+  const m=B.mob;
+  document.getElementById("ebox").innerHTML=
+    `<div style="font-size:16px;color:#c8a86a">${m.n}</div>
+     <div class="sm muted" style="margin:4px 0">气血 ${Math.max(0,B.ehp)}/${B.emax}</div>
+     <div class="bar hp"><i style="width:${Math.max(0,B.ehp/B.emax*100)}%"></i></div>
+     <div class="sm muted" style="margin-top:8px">自身气血 ${Math.max(0,Math.round(B.mhp))}/${Math.round(S.hpMax)} · 真元 ${Math.round(S.zhenyuan)}/${S.zyMax}</div>
+     <div class="bar hp"><i style="width:${Math.max(0,B.mhp/S.hpMax*100)}%"></i></div>
+     <div class="bar zy"><i style="width:${Math.max(0,S.zhenyuan/S.zyMax*100)}%"></i></div>`;
+  document.getElementById("elog").innerHTML=B.lines.map(x=>`<div>${x}</div>`).join("");
+  let h=`<button class="act" onclick="bAct('normal')">寻常一击</button>`;
+  for(const g of S.gu){
+    const d=guInfo(g.id);
+    const cost=Math.round(d.r*8);
+    const ok=S.zhenyuan>=cost;
+    h+=`<button class="act ${ok?'':'dim'}" ${ok?'':'disabled'} onclick="bAct('gu','${g.id.replace(/'/g,"")}')">
+      ${d.n} <span class="sm muted">（${RN[d.r]}·耗元${cost}）</span></button>`;
+  }
+  h+=`<button class="act" onclick="bAct('guard')">凝神守御（回真元）</button>`;
+  h+=`<button class="act" onclick="bAct('flee')">抽身退走</button>`;
+  document.getElementById("ebtns").innerHTML=h;
+}
+function dmgOf(g){
+  const d=guInfo(g.id);
+  const t=d.t;
+  let mul=1.0;
+  if(t==="攻击")mul=1.6;else if(t==="控制")mul=1.1;else if(t==="防御")mul=0.6;
+  else if(t==="治疗")mul=0.5;else if(t==="消耗")mul=2.0;else if(t==="增幅")mul=0.9;
+  else if(t==="移动")mul=0.8;else mul=1.0;
+  return Math.round(gAtk(g)*mul*(0.85+Math.random()*0.3)+S.realm*3);
+}
+function bAct(kind,gid){
+  if(!B)return;
+  const m=B.mob;
+  let dealt=0;
+  if(kind==="normal"){
+    dealt=Math.round(totAtk()*0.55*(0.85+Math.random()*0.3));
+    bLog(`寻常一击，伤 ${dealt}。`);
+  }else if(kind==="gu"){
+    const g=findGu(gid);if(!g){bLog("无此蛊。");return}
+    const d=guInfo(g.id);const cost=Math.round(d.r*8);
+    if(S.zhenyuan<cost){bLog("真元不足。");return}
+    S.zhenyuan-=cost;
+    if(d.t==="治疗"){
+      const heal=Math.round(gAtk(g)*1.2);
+      B.mhp=Math.min(S.hpMax,B.mhp+heal);
+      bLog(`催动${d.n}，回复气血 ${heal}。`);
+    }else{
+      dealt=dmgOf(g);
+      bLog(`催动${d.n}，伤 ${dealt}。`);
+    }
+    g.refine=Math.min(100,g.refine+2);
+  }else if(kind==="guard"){
+    B.guard=true;
+    S.zhenyuan=Math.min(S.zyMax,S.zhenyuan+Math.round(S.zyMax*0.25));
+    bLog("凝神守御，真元回涌。");
+  }else if(kind==="flee"){
+    if(Math.random()<0.65){bLog("抽身退走，遁入林间。");endBattle(false,true);return}
+    bLog("退走不及！");
+  }
+  B.ehp-=dealt;
+  if(B.ehp<=0){endBattle(true,false);return}
+  // 敌方行动
+  let eDmg=Math.max(1,Math.round(m.atk*(0.85+Math.random()*0.3)-totDef()*0.5));
+  if(B.guard)eDmg=Math.max(1,Math.round(eDmg*0.35));
+  B.guard=false;
+  B.mhp-=eDmg;
+  bLog(`<span class=red>${m.n}反击，伤 ${eDmg}。</span>`);
+  if(B.mhp<=0){S.hp=0;S.dead=true;bLog(`<span class=red>气血耗尽，道消于此。</span>`);endBattle(false,false);return}
+  S.hp=B.mhp;
+  B.turn++;
+  renderBattle();
+}
+function endBattle(win,fled){
+  const m=B.mob;
+  let buff="";
+  if(win){
+    const parts=[];
+    for(const k in m.drop){const n=m.drop[k]+Math.floor(Math.random()*2);S.items[k]=(S.items[k]||0)+n;parts.push(`${ITEM[k].n}×${n}`)}
+    const pr=8+Math.floor(m.atk*0.6);
+    S.progress+=pr;S.kills++;
+    buff=`斩${m.n}，得${parts.join("、")}，修为 +${pr}。`;
+    log(`<span class=jade>斩${m.n}</span>，得${parts.join("、")}。`);
+  }else if(!fled){
+    log(`<span class=red>死于${m.n}之手。</span>`);
+  }else{log(`与${m.n}周旋，负伤退走。`)}
+  if(!S.dead) S.hp=Math.max(1,B.mhp>0?B.mhp:1);
+  B=null;
+  document.getElementById("battle").classList.remove("on");
+  save();checkChapter();render();
+  if(buff)toast(buff);
 }
 
-function resetAll(){
-  if(!confirm("确定重开？此生一切化为乌有。")) return;
-  localStorage.removeItem(KEY);
-  S = newState(); tab="gu"; render();
+/* ---------- 炼蛊 ---------- */
+function recipes(){
+  const out=[];
+  const seen={};
+  for(const r of (window.GU_ALL||[])){
+    const [nm,rk]=r;
+    if(rk<2||rk>9)continue;
+    if(seen[rk]&&seen[rk]>=6)continue;
+    seen[rk]=(seen[rk]||0)+1;
+    out.push({out:nm,r:rk});
+  }
+  return out;
+}
+function craftCost(r){return {shoupi:Math.round(6*Math.pow(r,2.1)),caoyao:Math.round(8*Math.pow(r,2.0)),mifeng:Math.round(4*Math.pow(r,1.9))}}
+function canCraft(rc){
+  if(S.realm<rc.r-1)return false;
+  if(findGu(rc.out)&&guInfo(rc.out).r>=9)return false;
+  const c=craftCost(rc.r);
+  for(const k in c)if((S.items[k]||0)<c[k])return false;
+  return true;
+}
+function doCraft(name){
+  const info=guInfo(name);
+  if(!info||!IDX[name]){toast("无此蛊方");return}
+  if(S.realm<info.r-1){toast("境界不足");return}
+  const c=craftCost(info.r);
+  for(const k in c)if((S.items[k]||0)<c[k]){toast("材料不足");return}
+  for(const k in c)S.items[k]-=c[k];
+  addGu(name,1,100,100);
+  S.crafted++;
+  log(`<span class=gold>炼成「${name}」。</span>`);
+  save();checkChapter();render();toast("炼成 "+name);
 }
 
-/* ============ 初始化 ============ */
-document.querySelectorAll("#nav button").forEach(b=>{
-  b.addEventListener("click", ()=>{
-    document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");
-    tab = b.dataset.tab;
-    render();
+/* ---------- 任务 ---------- */
+function curChapter(){return CHAPTERS[S.chapter]||null}
+function checkChapter(){
+  const c=curChapter();if(!c||S.chapterDone)return;
+  const g=c.goal;let ok=false;
+  if(g.t==="realm")ok=S.realm>=g.v;
+  else if(g.t==="kill")ok=S.kills>=g.v;
+  else if(g.t==="craft")ok=S.crafted>=g.v;
+  else if(g.t==="item")ok=(S.items[g.k]||0)>=g.v;
+  if(ok){
+    S.chapterDone=true;
+    if(c.rw.stones)S.stones+=c.rw.stones;
+    if(c.rw.item)for(const k in c.rw.item)S.items[k]=(S.items[k]||0)+c.rw.item[k];
+    log(`<span class=gold>【${c.n}】功成。</span>`);
+    save();
+  }
+}
+function nextChapter(){
+  if(!S.chapterDone){toast("本章未成");return}
+  S.chapter++;S.chapterDone=false;
+  if(S.chapter>=CHAPTERS.length){toast("道途已尽——九转之上，无路可走");S.chapter=CHAPTERS.length-1;S.chapterDone=true}
+  save();render();
+}
+
+/* ---------- 渲染 ---------- */
+function bar(v,m,c){return `<div class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,v/m*100))}%"></i></div>`}
+function render(){
+  const main=document.getElementById("main");
+  if(!S){main.innerHTML=renderStart();return}
+  document.getElementById("hdt").textContent=S.name||"无名";
+  document.getElementById("hds").textContent=`${RN[S.realm]} · ${CLANS[S.clan].n} · 第${S.day}日 · 战力${totAtk()}`;
+  if(S.dead){main.innerHTML=`<div class="card"><h3 class="red">道消</h3><p class="muted">你已身死，此生断绝。</p><button class="act" onclick="wipe()">重开一世</button></div>`;return}
+  if(tab==="gu")main.innerHTML=vGu();
+  else if(tab==="act")main.innerHTML=vAct();
+  else if(tab==="quest")main.innerHTML=vQuest();
+  else if(tab==="dex")main.innerHTML=vDex();
+  else main.innerHTML=vMe();
+}
+function renderStart(){
+  return `<div class="card"><h3>蛊道·九转</h3>
+   <p class="muted">南疆，青茅山。十五岁那年，你要行元泉、开空窍。<br>开成什么样子，看天，也看你自己。</p>
+   <p class="sm muted" style="margin-top:6px">收有原著蛊虫 1094 只，一转至九转。</p></div>
+   <input class="namein" id="nm" placeholder="道号（如：盘古）" value="">
+   <div class="clanpick" id="cp">
+     <button data-c="guyue" class="sel">古月一族</button>
+     <button data-c="xiongjia">熊家</button>
+     <button data-c="baijia">白家</button>
+   </div>
+   <div class="card" id="cdesc"><p class="sm muted">镇族蛊虫月光蛊，擅远程，攻击凌厉</p></div>
+   <button class="act" onclick="doStart()">行元泉 · 开窍</button>`;
+}
+let pickClan="guyue";
+function doStart(){
+  const n=(document.getElementById("nm").value||"").trim()||"无名";
+  openAperture(n,pickClan);
+}
+function wipe(){if(!confirm("确定重开？此生一切化为乌有。"))return;localStorage.removeItem(KEY);S=null;tab="gu";render()}
+
+function vGu(){
+  if(!S.gu.length)return `<div class="card"><h3>空窍</h3><p class="muted">空窍空荡，一只蛊也没有。</p></div>`+vLog();
+  let h=`<div class="card"><h3>空窍 · ${S.gu.length}蛊</h3>`;
+  for(const g of S.gu){
+    const d=guInfo(g.id);
+    h+=`<div class="gurow">
+      <div class="guico r${Math.min(9,d.r)}">${d.r}</div>
+      <div style="flex:1;min-width:0">
+        <div class="sm">${d.n}${g.count>1?` <span class=gold>×${g.count}</span>`:""}${g.benming?' <span class="sm jade">本命</span>':''}</div>
+        <div class="sm muted" style="font-size:11px">${d.d||""}</div>
+        <div class="sm muted">炼化${g.refine.toFixed(0)}% · 饱食${Math.round(g.satiety)}</div>
+        ${bar(g.satiety,120,"sat")}
+      </div>
+      <button class="mini" onclick="feedMenu('${g.id.replace(/'/g,"")}')">喂</button>
+    </div>`;
+  }
+  h+=`</div>`+vLog();return h;
+}
+function feedMenu(id){
+  const ks=Object.keys(S.items).filter(k=>S.items[k]>0&&ITEM[k]&&ITEM[k].fd>0);
+  if(!ks.length){toast("囊中无可喂之物");return}
+  const names=ks.map(k=>ITEM[k].n).join(" / ");
+  const pick=prompt(`喂什么？\n${names}\n\n输入名字：`,ITEM[ks[0]].n);
+  if(!pick)return;
+  const k=ks.find(x=>ITEM[x].n===pick.trim());
+  if(!k){toast("没有这样东西");return}
+  const g=findGu(id);if(!g)return;
+  S.items[k]--;g.satiety=Math.min(120,g.satiety+ITEM[k].fd*10);
+  toast(`喂了${ITEM[k].n}，饱食+${Math.round(ITEM[k].fd*10)}`);save();render();
+}
+function vAct(){
+  let h=`<div class="card"><h3>自身</h3>
+   <div class="sm muted">气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>${bar(S.hp,S.hpMax,"hp")}
+   <div class="sm muted">真元 ${Math.round(S.zhenyuan)}/${S.zyMax}</div>${bar(S.zhenyuan,S.zyMax,"zy")}
+   <div class="sm muted" style="margin-top:4px">战力 ${totAtk()} · 护体 ${totDef()} · 元石 ${S.stones}</div>
+  </div>`;
+  h+=`<button class="act" onclick="meditate()">打坐修行（一日）</button>`;
+  h+=`<button class="act" onclick="seclude()">闭关七日（修为大涨）</button>`;
+  h+=`<button class="act" onclick="explore()">入山探路（一日）</button>`;
+  h+=`<button class="act" onclick="rest()">静养疗伤（一日）</button>`;
+  h+=`<button class="act" onclick="openCraft()">开炉炼蛊</button>`;
+  h+=vCraftCard();
+  return h+vLog();
+}
+let craftOpen=false;
+function openCraft(){craftOpen=!craftOpen;render()}
+function vCraftCard(){
+  if(!craftOpen)return "";
+  let h=`<div class="card"><h3>炼蛊 · 蛊方</h3><p class="sm muted">境界需达目标蛊前一转，材料为兽皮、草药、蜂蜜。</p>`;
+  const list=recipes();
+  for(const rc of list){
+    const info=guInfo(rc.out);const c=craftCost(rc.r);
+    const ok=canCraft(rc);
+    const mats=Object.keys(c).map(k=>`<span class="${(S.items[k]||0)>=c[k]?'jade':'red'}">${ITEM[k].n}${S.items[k]||0}/${c[k]}</span>`).join(" ");
+    h+=`<div style="padding:6px 0;border-bottom:1px solid #241f19">
+      <div class="sm">${info.n} <span class="muted">${RN[info.r]}</span></div>
+      <div class="sm muted" style="font-size:11px">${mats}</div>
+      <button class="mini" ${ok?'':'disabled'} onclick="doCraft('${rc.out.replace(/'/g,"")}')">炼制</button>
+    </div>`;
+  }
+  h+=`</div>`;return h;
+}
+function vQuest(){
+  const c=curChapter();
+  if(!c)return `<div class="card"><h3>道途</h3><p class="muted">九转已成，前路无字。</p></div>`;
+  const g=c.goal;let now="",tgt=g.v;
+  if(g.t==="realm"){now=RN[S.realm];tgt=RN[g.v]}
+  else if(g.t==="kill"){now=S.kills+" 场"}
+  else if(g.t==="craft"){now=S.crafted+" 次"}
+  else if(g.t==="item"){now=(S.items[g.k]||0)+" 个";tgt=g.v+" 个 "+(ITEM[g.k]?ITEM[g.k].n:"")}
+  let h=`<div class="card"><h3>${c.n}</h3>
+    <p class="muted sm">${c.d}</p>
+    <p class="sm" style="margin-top:6px">目标：<span class="gold">${now}</span> / ${tgt} ${S.chapterDone?'<span class=jade>✓ 已成</span>':''}</p>
+    ${S.chapterDone?`<button class="act" onclick="nextChapter()">续行下一章</button>`:''}
+  </div>`;
+  h+=`<div class="card"><h3>全部章目</h3>`;
+  CHAPTERS.forEach((ch,i)=>{
+    const st=i<S.chapter?"✓":i===S.chapter?"▸":"　";
+    h+=`<div class="sm" style="padding:2px 0;color:${i===S.chapter?'#d4b06a':(i<S.chapter?'#5f7a5f':'#6f6558')}">${st} ${ch.n}</div>`;
   });
-});
+  h+=`</div>`;return h;
+}
+function vDex(){
+  const all=window.GU_ALL||[];
+  const got=Object.keys(S.dex||{}).length;
+  let h=`<div class="card"><h3>蛊虫图鉴</h3>
+    <div class="sm muted">已识 ${got} / ${all.length} 只</div>
+    <div class="bar prog"><i style="width:${got/all.length*100}%"></i></div>
+  </div>`;
+  for(let r=1;r<=9;r++){
+    const list=all.filter(x=>x[1]===r);
+    const owned=list.filter(x=>S.dex[x[0]]);
+    h+=`<div class="card"><h3>${RN[r]} · ${owned.length}/${list.length}</h3>`;
+    const show=list.slice(0,40);
+    for(const x of show){
+      const has=S.dex[x[0]];
+      h+=`<div class="sm" style="padding:2px 0;color:${has?'#c8b896':'#4a4238'}">${has?'·':'○'} ${x[0]}</div>`;
+    }
+    if(list.length>40)h+=`<div class="sm muted">…另有 ${list.length-40} 只</div>`;
+    h+=`</div>`;
+  }
+  return h;
+}
+function vMe(){
+  const nd=need();
+  let h=`<div class="card"><h3>${S.name}</h3>
+   <div class="sm muted">${RN[S.realm]} · ${CLANS[S.clan].n} · 资质${fenGrade(S.fen)}（${S.fen}）</div>
+   <div class="sm muted">真元 ${Math.round(S.zhenyuan)}/${S.zyMax} · 气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>
+   <div class="sm muted">修为 ${Math.floor(S.progress)}/${nd}</div>${bar(S.progress,nd,"prog")}
+  </div>`;
+  h+=`<button class="act" ${S.progress>=nd&&S.realm<9?'':'disabled'} onclick="breakthrough()">${S.realm>=9?"已至九转":"破境 · 入"+RN[S.realm+1]}</button>`;
+  h+=`<div class="card"><h3>九转</h3>`;
+  for(let i=1;i<=9;i++)h+=`<div class="sm" style="padding:2px 0;color:${i===S.realm?'#d4b06a':'#6f6558'}">${i===S.realm?'▸':'　'}${RN[i]}</div>`;
+  h+=`</div>`+vLog();
+  return h;
+}
+function vLog(){
+  if(!S||!S.logs.length)return "";
+  return `<div class="card"><h3>纪事</h3><div class="log">${S.logs.slice(0,10).map(l=>`<p>${l}</p>`).join("")}</div></div>`;
+}
+function breakthrough(){
+  const nd=need();
+  if(S.progress<nd){toast("修为不足");return}
+  if(S.realm>=9){toast("已是九转");return}
+  S.progress-=nd;S.realm++;
+  S.hpMax=Math.round(S.hpMax+70+S.realm*25);
+  S.hp=S.hpMax;S.zyMax+=12;
+  log(`<span class=gold>破境——踏入${RN[S.realm]}！</span>`);
+  save();checkChapter();render();toast("突破 · "+RN[S.realm]);
+}
 
-if(!load()) S = newState();
-// 兼容旧存档
-if(!S.items) S.items = {};
-if(!S.logs) S.logs = [];
+/* ---------- 启动 ---------- */
+document.querySelectorAll("#nav button").forEach(b=>{
+  b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");tab=b.dataset.tab;render()}
+});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("#cp button");
+  if(t){document.querySelectorAll("#cp button").forEach(x=>x.classList.remove("sel"));t.classList.add("sel");pickClan=t.dataset.c;
+    const cd=document.getElementById("cdesc");if(cd)cd.innerHTML=`<p class="sm muted">${CLANS[pickClan].d}</p>`}
+});
+if(!load())S=null;
 render();
-setInterval(save, 5000);
+setInterval(save,5000);
 </script>
 </body>
 </html>
