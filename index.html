@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<title>蛊道·九转</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#12100e;color:#d9cfc0;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:15px;line-height:1.7;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+#hd{
+  padding:10px 14px 8px;border-bottom:1px solid #2c2621;
+  background:linear-gradient(180deg,#1a1714,#12100e);
+  flex:0 0 auto;
+}
+#hd .t{font-size:17px;letter-spacing:3px;color:#c8a86a}
+#hd .s{font-size:12px;color:#6f6558;letter-spacing:1px;margin-top:2px}
+#main{flex:1 1 auto;overflow-y:auto;padding:12px 14px 20px;-webkit-overflow-scrolling:touch}
+#nav{
+  flex:0 0 auto;display:flex;border-top:1px solid #2c2621;background:#17140f;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+#nav button{
+  flex:1;background:none;border:none;color:#6f6558;
+  padding:11px 0 12px;font-size:13px;font-family:inherit;letter-spacing:1px;
+}
+#nav button.on{color:#c8a86a;background:#1f1a14}
+.card{
+  background:#191510;border:1px solid #2e2822;border-radius:8px;
+  padding:11px 12px;margin-bottom:10px;
+}
+.card h3{margin:0 0 6px;font-size:15px;color:#c8a86a;font-weight:normal;letter-spacing:1px}
+.muted{color:#7a6f60;font-size:13px}
+.gold{color:#d4b06a}
+.jade{color:#7fae8f}
+.red{color:#c46a5a}
+.sm{font-size:12px}
+.bar{height:6px;background:#241f19;border-radius:3px;overflow:hidden;margin:4px 0}
+.bar>i{display:block;height:100%;background:#8a6d3b;transition:width .25s}
+.bar.hp>i{background:#9a4034}
+.bar.sat>i{background:#6b8f4e}
+.bar.prog>i{background:#a8863f}
+button.act{
+  width:100%;padding:12px;margin:6px 0;border-radius:7px;
+  background:#221c15;border:1px solid #3a3128;color:#d9cfc0;
+  font-family:inherit;font-size:15px;letter-spacing:1px;
+}
+button.act:active{background:#2e261c}
+button.act:disabled{opacity:.35}
+button.mini{
+  padding:6px 11px;border-radius:6px;background:#241e17;
+  border:1px solid #3a3128;color:#c0b6a6;font-family:inherit;font-size:13px;
+  margin-right:6px;
+}
+.gurow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #241f19}
+.gurow:last-child{border-bottom:none}
+.guico{
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:#241e17;border:1px solid #3a3128;
+}
+.r1{color:#9aa88f;border-color:#3f4638}
+.r2{color:#7fa8c0;border-color:#35434d}
+.r3{color:#c0a86a;border-color:#4d4433}
+.r9{color:#d98a5a;border-color:#5e3a28;box-shadow:0 0 8px rgba(217,138,90,.25)}
+.log{font-size:12.5px;color:#8a8072;line-height:1.65}
+.log p{margin:0 0 3px}
+#toast{
+  position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
+  background:#2b2419;border:1px solid #4a3d28;color:#e0d4bb;
+  padding:9px 18px;border-radius:20px;font-size:13.5px;
+  opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center;
+}
+#toast.on{opacity:1}
+input.namein{
+  width:100%;padding:10px;background:#100d0a;border:1px solid #3a3128;
+  border-radius:6px;color:#d9cfc0;font-family:inherit;font-size:15px;
+}
+</style>
+</head>
+<body>
+<div id="hd"><div class="t" id="hdt">蛊道·九转</div><div class="s" id="hds">人是万物之灵，蛊是天地真精</div></div>
+<div id="main"></div>
+<div id="nav">
+  <button data-tab="gu" class="on">空窍</button>
+  <button data-tab="bag">囊中</button>
+  <button data-tab="explore">行动</button>
+  <button data-tab="info">修为</button>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+
+/* ============ 数据 ============ */
+const REALM_NAME = ["","一转","二转","三转","四转","五转","六转","七转","八转","九转"];
+const GU_DB = {
+  // 一转
+  yueguang:  {n:"月光蛊", r:1, atk:5,  def:2,  fd:0.6, d:"月华凝形，夜中锋芒"},
+  xiongligu: {n:"熊力蛊", r:1, atk:8,  def:1,  fd:1.0, d:"力若熊罴，近战凶悍"},
+  jiuchong:  {n:"酒虫",   r:1, atk:2,  def:0,  fd:0.3, d:"酿酒化元，真元自生"},
+  bingzhui:  {n:"冰锥蛊", r:1, atk:7,  def:0,  fd:0.7, d:"寒冰成锥，破防之击"},
+  caogu:     {n:"草蛊",   r:1, atk:1,  def:4,  fd:0.2, d:"藤蔓缠身，护体有余"},
+  // 二转
+  xuegu:     {n:"血蛊",   r:2, atk:14, def:3,  fd:1.5, d:"饮血养身，越战越狂"},
+  leigu:     {n:"雷蛊",   r:2, atk:16, def:0,  fd:1.6, d:"雷霆一击，筋麻骨软"},
+  fenggu:    {n:"风蛊",   r:2, atk:12, def:2,  fd:1.2, d:"身轻如风，来去无影"},
+  // 三转
+  huogu:     {n:"火蛊",   r:3, atk:28, def:4,  fd:3.0, d:"焚山煮海"},
+  shuigu:    {n:"水蛊",   r:3, atk:22, def:8,  fd:2.8, d:"柔水化劲"},
+  jingu:     {n:"金蛊",   r:3, atk:26, def:10, fd:3.2, d:"金身不坏"},
+  // 四转
+  jiaolonggu:{n:"蛟龙蛊", r:4, atk:48, def:14, fd:6.0, d:"蛟龙出海，搅动风云"},
+  // 五转
+  fenghuanggu:{n:"凤凰蛊",r:5, atk:80, def:20, fd:12,  d:"浴火重生，不惧焚身"},
+  // 六转
+  taijigu:   {n:"太极蛊", r:6, atk:130,def:40, fd:20,  d:"阴阳轮转，刚柔相济"},
+  // 七转
+  hundungu:  {n:"混沌蛊", r:7, atk:220,def:60, fd:35,  d:"混沌初开，天地未分"},
+  // 八转
+  tianyuangu:{n:"天元蛊", r:8, atk:380,def:100,fd:60,  d:"一元复始，万象更新"},
+  // 九转·原著
+  chunqiuchan:{n:"春秋蝉",r:9, atk:600,def:150,fd:0,   d:"光阴倒流，败局亦可重来", unique:true},
+  yuebengu:  {n:"月刃蛊", r:9, atk:750,def:200,fd:0,   d:"月华成刃，斩断因果",     unique:true},
+  zhizunxiantaigu:{n:"至尊仙胎蛊",r:9,atk:900,def:300,fd:0,d:"重塑肉身，万劫不灭",   unique:true}
+};
+
+const ITEM_DB = {
+  mifeng:  {n:"蜂蜜", fd:2.2},
+  shourou: {n:"兽肉", fd:5.0},
+  caoyao:  {n:"草药", fd:1.5},
+  shoupi:  {n:"兽皮", fd:0},
+  zhuya:   {n:"猪牙", fd:0.8}
+};
+
+// 炼蛊配方：结果 => {材料, 需要转数}
+const RECIPES = [
+  {out:"bingzhui", mat:{mifeng:3, caoyao:2},        r:1},
+  {out:"xuegu",    mat:{shourou:5, zhuya:2},        r:2},
+  {out:"leigu",    mat:{caoyao:6, shoupi:3},        r:2},
+  {out:"huogu",    mat:{shoupi:10, zhuya:4, mifeng:5}, r:3},
+  {out:"jingu",    mat:{shoupi:14, caoyao:8},       r:3},
+  {out:"jiaolonggu",mat:{shourou:20, shoupi:20, zhuya:8}, r:4},
+  {out:"tianyuangu",mat:{shoupi:60, caoyao:60, mifeng:60}, r:8}
+];
+
+// 敌人
+const MOBS = [
+  {n:"野猪",      hp:38,  atk:7,  drop:{shourou:2,zhuya:1}},
+  {n:"山狼",      hp:52,  atk:10, drop:{shoupi:2,shourou:1}},
+  {n:"毒蛇",      hp:44,  atk:13, drop:{caoyao:2}},
+  {n:"野熊",      hp:90,  atk:16, drop:{shoupi:4,shourou:3}},
+  {n:"山魈",      hp:150, atk:26, drop:{shoupi:6,caoyao:4}},
+  {n:"蛊修·散人", hp:220, atk:38, drop:{mifeng:5,shoupi:5}},
+  {n:"蛊修·长老", hp:520, atk:70, drop:{mifeng:12,caoyao:10}}
+];
+
+/* ============ 状态 ============ */
+let S = null;
+const KEY = "gudao9_save_v1";
+
+function newState(){
+  return {
+    name:"",
+    opened:false,
+    fen:0,
+    realm:1,
+    progress:0,
+    zhenyuan:0,
+    hp:100, hpMax:100,
+    stones:0,
+    items:{mifeng:8, shourou:4, caoyao:6, shoupi:2, zhuya:1},
+    gu:[],
+    day:1,
+    logs:[],
+    uid:1,
+    dead:false
+  };
+}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ S = JSON.parse(raw); return true; }
+  }catch(e){}
+  return false;
+}
+
+/* ============ 工具 ============ */
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove("on"), 1700);
+}
+function log(msg){
+  S.logs.unshift(msg);
+  if(S.logs.length > 40) S.logs.length = 40;
+}
+function needProgress(){ return Math.round(70 * Math.pow(S.realm, 1.85)); }
+function guAtk(g){
+  const d = GU_DB[g.id];
+  if(!d) return 0;
+  return d.atk * (g.refine/100) * (0.9 + g.count*0.1);
+}
+function totalAtk(){
+  let a = 0;
+  for(const g of S.gu) a += guAtk(g);
+  a += S.realm * 6;
+  return Math.round(a);
+}
+function totalDef(){
+  let d = 0;
+  for(const g of S.gu) if(GU_DB[g.id]) d += GU_DB[g.id].def * (g.refine/100);
+  d += S.realm * 3;
+  return Math.round(d);
+}
+function findGu(id){ return S.gu.find(g=>g.id===id); }
+
+/* ============ 主流程 ============ */
+function openAperture(){
+  const v = Math.floor(Math.random()*100)+1;
+  S.fen = v;
+  S.opened = true;
+  S.zhenyuan = v;
+  S.hpMax = 80 + Math.round(v*0.5);
+  S.hp = S.hpMax;
+  // 送给玩家三选一，这里直接给熊力蛊（可后续改成选择）
+  addGu("xiongligu", 1, 100, 80);
+  log(`开窍之日，资质${fenGrade(v)}（${v}）。空窍既成，本命蛊入体。`);
+  save(); render();
+  toast("开窍成功，资质 " + v);
+}
+
+function fenGrade(v){
+  if(v>=95) return "天灵";
+  if(v>=85) return "甲等";
+  if(v>=70) return "乙等";
+  if(v>=50) return "丙等";
+  return "丁等";
+}
+
+function addGu(id, count, refine, satiety){
+  const d = GU_DB[id];
+  if(!d) return false;
+  const ex = findGu(id);
+  if(ex){
+    if(d.unique) return false;
+    ex.count += (count||1);
+    return true;
+  }
+  S.gu.push({
+    id:id, uid:S.uid++, count:count||1,
+    refine: refine===undefined?100:refine,
+    satiety: satiety===undefined?90:satiety,
+    benming: S.gu.length===0, bound:true
+  });
+  return true;
+}
+
+function dayPass(n){
+  n = n||1;
+  for(let i=0;i<n;i++){
+    S.day++;
+    for(const g of S.gu){
+      const d = GU_DB[g.id];
+      if(!d) continue;
+      if(d.unique && d.fd===0) continue; // 九转不吃东西
+      g.satiety -= d.fd * 4;
+      if(g.satiety <= 0){
+        g.satiety = 0;
+        g.refine = Math.max(0, g.refine - 8);
+        if(g.refine <= 0){
+          log(`<span class=red>${d.n}饥饿太久，化为一滩血水。</span>`);
+          S.gu = S.gu.filter(x=>x!==g);
+          render(); return;
+        }
+      }
+    }
+  }
+}
+
+function feedGu(id, itemKey){
+  const g = findGu(id), item = ITEM_DB[itemKey];
+  if(!g || !item) return;
+  if(!S.items[itemKey] || S.items[itemKey]<=0){ toast("囊中无此物"); return; }
+  S.items[itemKey]--;
+  g.satiety = Math.min(120, g.satiety + item.fd*12);
+  toast(`喂了${item.n}，饱食 +${Math.round(item.fd*12)}`);
+  save(); render();
+}
+
+function meditate(){
+  if(S.dead) return;
+  const gain = Math.round((8 + S.realm*3) * (0.6 + S.fen/100));
+  S.progress += gain;
+  S.zhenyuan += Math.round(4 + S.realm);
+  dayPass(1);
+  log(`打坐一日，修为 +${gain}。`);
+  save(); render();
+}
+
+function breakthrough(){
+  const need = needProgress();
+  if(S.progress < need){ toast("修为不足"); return; }
+  if(S.realm >= 9){ toast("已是九转，前路已尽"); return; }
+  S.progress -= need;
+  S.realm++;
+  S.hpMax += 60 + S.realm*20;
+  S.hp = S.hpMax;
+  log(`<span class=gold>破境成功——踏入${REALM_NAME[S.realm]}！</span>`);
+  if(S.realm===9){ log(`<span class=gold>九转既成，天地间再无遮拦。</span>`); }
+  save(); render();
+  toast("突破！" + REALM_NAME[S.realm]);
+}
+
+/* ============ 探索与战斗 ============ */
+function explore(){
+  if(S.dead) return;
+  dayPass(1);
+  const roll = Math.random();
+  if(roll < 0.30){
+    // 采集
+    const kn = ["mifeng","caoyao","shoupi","shourou"][Math.floor(Math.random()*4)];
+    const n = 1 + Math.floor(Math.random()*3);
+    S.items[kn] = (S.items[kn]||0) + n;
+    log(`山中采得${ITEM_DB[kn].n} ×${n}。`);
+    save(); render();
+  } else if(roll < 0.85){
+    let pool = MOBS.filter(m=>m.atk <= totalAtk()*1.6 + 20);
+    if(pool.length===0) pool = [MOBS[0]];
+    const mob = pool[Math.floor(Math.random()*pool.length)];
+    fight(mob);
+  } else {
+    const st = 5 + Math.floor(Math.random()*20);
+    S.stones += st;
+    log(`拾得零星元石 ×${st}。`);
+    save(); render();
+  }
+}
+
+function fight(mob){
+  let myHp = S.hp, mobHp = mob.hp, turn = 0, lines = [];
+  const myAtk = totalAtk(), myDef = totalDef();
+  while(myHp > 0 && mobHp > 0 && turn < 40){
+    turn++;
+    // 我打
+    const dmg = Math.max(1, Math.round(myAtk * (0.85+Math.random()*0.3) - mob.atk*0.3));
+    mobHp -= dmg;
+    if(mobHp <= 0) break;
+    // 敌打
+    const back = Math.max(1, Math.round(mob.atk * (0.85+Math.random()*0.3) - myDef));
+    myHp -= back;
+  }
+  S.hp = Math.max(0, myHp);
+  if(mobHp <= 0){
+    const parts = [];
+    for(const k in mob.drop){
+      const n = mob.drop[k] + Math.floor(Math.random()*2);
+      S.items[k] = (S.items[k]||0) + n;
+      parts.push(`${ITEM_DB[k].n}×${n}`);
+    }
+    const pr = 6 + Math.floor(mob.atk*0.5);
+    S.progress += pr;
+    log(`斩${mob.n}，得${parts.join("、")}，修为 +${pr}。`);
+  } else if(S.hp <= 0){
+    S.dead = true;
+    log(`<span class=red>死于${mob.n}之手。道途至此而绝。</span>`);
+  } else {
+    log(`与${mob.n}缠斗不通，负伤退走。`);
+  }
+  save(); render();
+}
+
+/* ============ 炼蛊 ============ */
+function canCraft(rc){
+  if(S.realm < rc.r) return false;
+  for(const k in rc.mat) if((S.items[k]||0) < rc.mat[k]) return false;
+  return true;
+}
+function craft(rc){
+  if(!canCraft(rc)){ toast("材料或境界不足"); return; }
+  for(const k in rc.mat) S.items[k] -= rc.mat[k];
+  const d = GU_DB[rc.out];
+  if(findGu(rc.out) && d.unique){ toast("此蛊独一无二"); return; }
+  addGu(rc.out, 1, 100, 100);
+  log(`<span class=gold>炼成${d.n}。</span>`);
+  save(); render();
+  toast("炼成 " + d.n);
+}
+
+/* ============ 渲染 ============ */
+let tab = "gu";
+function render(){
+  const main = document.getElementById("main");
+  if(!S.opened){ main.innerHTML = renderOpen(); return; }
+  document.getElementById("hdt").textContent = S.name ? `${S.name}` : "蛊道·九转";
+  document.getElementById("hds").textContent =
+    `${REALM_NAME[S.realm]} · 资质${S.fen} · 第${S.day}日 · 战力${totalAtk()}`;
+
+  if(tab==="gu") main.innerHTML = renderGu();
+  else if(tab==="bag") main.innerHTML = renderBag();
+  else if(tab==="explore") main.innerHTML = renderExplore();
+  else main.innerHTML = renderInfo();
+}
+
+function renderOpen(){
+  return `
+  <div class="card">
+    <h3>开窍</h3>
+    <p class="muted">十五岁，家族学堂。今日行元泉，看空窍能开几成。</p>
+    <p class="sm muted">资质越高，真元越厚，修行越快。</p>
+  </div>
+  <input class="namein" id="nm" placeholder="道号（如：盘古）" value="">
+  <button class="act" onclick="doOpen()">行元泉·开窍</button>
+  `;
+}
+function doOpen(){
+  const v = document.getElementById("nm").value.trim();
+  S.name = v || "无名";
+  openAperture();
+}
+
+function bar(v,max,cls){
+  const w = Math.max(0, Math.min(100, v/max*100));
+  return `<div class="bar ${cls}"><i style="width:${w}%"></i></div>`;
+}
+
+function renderGu(){
+  if(S.gu.length===0){
+    return `<div class="card"><h3>空窍</h3><p class="muted">空窍之中空空荡荡，一只蛊也没有。</p></div>` + renderLogCard();
+  }
+  let h = `<div class="card"><h3>空窍 · ${S.gu.length}蛊</h3>`;
+  for(const g of S.gu){
+    const d = GU_DB[g.id] || {n:g.id, r:1, d:"来历不明", atk:0, def:0};
+    const cls = d.r===9 ? "r9" : ("r"+Math.min(3,d.r));
+    h += `<div class="gurow">
+      <div class="guico ${cls}">${d.r}</div>
+      <div style="flex:1;min-width:0">
+        <div>${d.n}${g.count>1?` <span class="gold">×${g.count}</span>`:""}${g.benming?' <span class="sm jade">本命</span>':""}</div>
+        <div class="sm muted">${d.d||""}</div>
+        <div class="sm muted">炼化 ${g.refine.toFixed(0)}% · 饱食 ${Math.round(g.satiety)}</div>
+        ${bar(g.satiety,120,"sat")}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <button class="mini" onclick="feedMenu('${g.id}')">喂</button>
+      </div>
+    </div>`;
+  }
+  h += `</div>` + renderLogCard();
+  return h;
+}
+
+function feedMenu(id){
+  const items = Object.keys(S.items).filter(k=>S.items[k]>0 && ITEM_DB[k].fd>0);
+  if(items.length===0){ toast("囊中无可喂之物"); return; }
+  const msg = items.map(k=>`${ITEM_DB[k].n}(${S.items[k]})`).join(" / ");
+  const pick = prompt(`喂什么？\n${msg}\n\n输入名字：`, ITEM_DB[items[0]].n);
+  if(!pick) return;
+  const key = items.find(k=>ITEM_DB[k].n===pick.trim());
+  if(!key){ toast("没有这样东西"); return; }
+  feedGu(id, key);
+}
+
+function renderBag(){
+  let h = `<div class="card"><h3>囊中</h3>`;
+  h += `<div class="gurow"><div style="flex:1">元石</div><div class="gold">${S.stones}</div></div>`;
+  let any = false;
+  for(const k in S.items){
+    if(S.items[k] <= 0) continue;
+    any = true;
+    h += `<div class="gurow"><div style="flex:1">${ITEM_DB[k]?ITEM_DB[k].n:k}</div><div>${S.items[k]}</div></div>`;
+  }
+  if(!any) h += `<p class="muted">空空如也。</p>`;
+  h += `</div>`;
+
+  h += `<div class="card"><h3>蛊方</h3>`;
+  for(const rc of RECIPES){
+    const d = GU_DB[rc.out];
+    const ok = canCraft(rc);
+    const mats = Object.keys(rc.mat).map(k=>{
+      const have = S.items[k]||0, need = rc.mat[k];
+      return `<span class="${have>=need?'jade':'red'}">${ITEM_DB[k].n}${have}/${need}</span>`;
+    }).join("、");
+    h += `<div style="padding:8px 0;border-bottom:1px solid #241f19">
+      <div>${d.n} <span class="sm muted">(${REALM_NAME[rc.r]}可炼)</span></div>
+      <div class="sm muted" style="margin:3px 0">${mats}</div>
+      <button class="mini" ${ok?"":"disabled"} onclick="craftOne(${RECIPES.indexOf(rc)})">炼制</button>
+    </div>`;
+  }
+  h += `</div>` + renderLogCard();
+  return h;
+}
+function craftOne(i){ craft(RECIPES[i]); }
+
+function renderExplore(){
+  let h = `<div class="card"><h3>行动</h3>
+    <div class="muted sm">气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>
+    ${bar(S.hp,S.hpMax,"hp")}
+    <div class="muted sm">战力 ${totalAtk()} · 护体 ${totalDef()}</div>
+  </div>`;
+  if(S.dead){
+    h += `<div class="card"><h3 class="red">道消</h3>
+      <p class="muted">你已身死，道途断绝。</p>
+      <button class="act" onclick="resetAll()">重开一世</button></div>`;
+    return h;
+  }
+  h += `<button class="act" onclick="meditate()">打坐修行（一日）</button>`;
+  h += `<button class="act" onclick="explore()">入山探路（一日）</button>`;
+  h += `<button class="act" onclick="rest()">静养疗伤（一日）</button>`;
+  h += renderLogCard();
+  return h;
+}
+function rest(){
+  S.hp = Math.min(S.hpMax, S.hp + S.hpMax*0.35);
+  dayPass(1);
+  log("闭门静养，伤势稍复。");
+  save(); render();
+}
+
+function renderInfo(){
+  const need = needProgress();
+  let h = `<div class="card"><h3>${S.name||"无名"}</h3>
+    <div class="muted sm">${REALM_NAME[S.realm]} · 资质${fenGrade(S.fen)}（${S.fen}）</div>
+    <div class="muted sm">真元 ${Math.round(S.zhenyuan)}</div>
+    <div class="muted sm">气血 ${Math.round(S.hp)}/${Math.round(S.hpMax)}</div>
+    ${bar(S.hp,S.hpMax,"hp")}
+    <div class="muted sm">修为 ${Math.floor(S.progress)}/${need}</div>
+    ${bar(S.progress,need,"prog")}
+  </div>`;
+  const ok = S.progress >= need && S.realm < 9;
+  h += `<button class="act" ${ok?"":"disabled"} onclick="breakthrough()">
+    ${S.realm>=9?"已至九转":"破境 · 入"+REALM_NAME[S.realm+1]}</button>`;
+  h += `<div class="card"><h3>九转之路</h3>`;
+  for(let i=1;i<=9;i++){
+    const cur = i===S.realm;
+    h += `<div class="sm" style="padding:3px 0;color:${cur?'#d4b06a':'#6f6558'}">
+      ${cur?"▸ ":"　"}${REALM_NAME[i]}${cur?"　← 当前":""}</div>`;
+  }
+  h += `</div>`;
+  h += renderLogCard();
+  return h;
+}
+
+function renderLogCard(){
+  if(!S.logs.length) return "";
+  let h = `<div class="card"><h3>纪事</h3><div class="log">`;
+  for(const l of S.logs.slice(0,12)) h += `<p>${l}</p>`;
+  h += `</div></div>`;
+  return h;
+}
+
+function resetAll(){
+  if(!confirm("确定重开？此生一切化为乌有。")) return;
+  localStorage.removeItem(KEY);
+  S = newState(); tab="gu"; render();
+}
+
+/* ============ 初始化 ============ */
+document.querySelectorAll("#nav button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    tab = b.dataset.tab;
+    render();
+  });
+});
+
+if(!load()) S = newState();
+// 兼容旧存档
+if(!S.items) S.items = {};
+if(!S.logs) S.logs = [];
+render();
+setInterval(save, 5000);
+</script>
+</body>
+</html>
